@@ -1,9 +1,9 @@
 "use client"
 
-import { useCallback, useEffect, useState } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import Autoplay from "embla-carousel-autoplay"
 import useEmblaCarousel from "embla-carousel-react"
-import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, Plus } from "lucide-react"
 
 import { GoogleGMark } from "@/components/google-g-mark"
 import { RatingStars } from "@/components/rating-stars"
@@ -29,12 +29,15 @@ export type ReviewsCarouselLabels = {
   ratingAria: string
   viewOnGoogle: string
   readAll: string
+  loadMore: string
   opensInNewTab: string
   pauseAutoplay: string
   playAutoplay: string
 }
 
 const AUTOPLAY_DELAY_MS = 5000
+const INITIAL_VISIBLE_REVIEWS = 5
+const LOAD_MORE_BATCH = 5
 
 type AutoplayIntent = "auto" | "on" | "off"
 
@@ -68,8 +71,9 @@ export function GoogleReviewsCarousel({
       stopOnFocusIn: false,
     }),
   )
+  // Loop keeps the track endless, so autoplay wraps from the last review to the first instead of stopping at the end.
   const [emblaRef, emblaApi] = useEmblaCarousel(
-    { align: "start", containScroll: "trimSnaps" },
+    { align: "start", loop: true, containScroll: "trimSnaps" },
     [autoplayPlugin],
   )
   const [snapCount, setSnapCount] = useState(0)
@@ -78,6 +82,13 @@ export function GoogleReviewsCarousel({
   const [canScrollNext, setCanScrollNext] = useState(false)
   const [autoplayIntent, setAutoplayIntent] = useState<AutoplayIntent>("auto")
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+
+  // Every review is already in the browser, so "load more" reveals cached slides and never calls Google.
+  const [visibleCount, setVisibleCount] = useState(() =>
+    Math.min(INITIAL_VISIBLE_REVIEWS, reviews.length),
+  )
+  const visibleReviews = reviews.slice(0, visibleCount)
+  const hasMoreReviews = visibleCount < reviews.length
 
   useEffect(() => {
     const query = window.matchMedia("(prefers-reduced-motion: reduce)")
@@ -99,6 +110,16 @@ export function GoogleReviewsCarousel({
       autoplayPlugin.stop()
     }
   }, [emblaApi, autoplayPlugin, autoplayEnabled])
+
+  // Appending slides changes the snap list, so rebuild the loop and restart autoplay the plugin lost on reInit.
+  const renderedCountRef = useRef(visibleReviews.length)
+  useEffect(() => {
+    if (!emblaApi) return
+    if (renderedCountRef.current === visibleReviews.length) return
+    renderedCountRef.current = visibleReviews.length
+    emblaApi.reInit()
+    if (autoplayEnabled) autoplayPlugin.play()
+  }, [emblaApi, autoplayPlugin, autoplayEnabled, visibleReviews.length])
 
   const pauseAutoplay = () => {
     if (autoplayEnabled) autoplayPlugin.stop()
@@ -155,10 +176,10 @@ export function GoogleReviewsCarousel({
     >
       <div ref={emblaRef} className="overflow-hidden">
         <ul className="-ml-4 flex touch-pan-y items-stretch">
-          {reviews.map((review, index) => (
+          {visibleReviews.map((review, index) => (
             <li
               key={review.id}
-              aria-label={`${index + 1} / ${reviews.length}`}
+              aria-label={`${index + 1} / ${visibleReviews.length}`}
               className="min-w-0 flex-[0_0_88%] pl-4 sm:flex-[0_0_62%] lg:flex-[0_0_44%]"
             >
               <figure className="flex h-full flex-col rounded-xl border border-panel-foreground/15 bg-panel-strong p-6">
@@ -290,6 +311,21 @@ export function GoogleReviewsCarousel({
           <span className="sr-only"> {labels.opensInNewTab}</span>
         </a>
       </div>
+
+      {hasMoreReviews ? (
+        <div className="mt-5 flex justify-center">
+          <button
+            type="button"
+            onClick={() =>
+              setVisibleCount((count) => Math.min(count + LOAD_MORE_BATCH, reviews.length))
+            }
+            className="inline-flex min-h-11 items-center gap-2 rounded-full border border-panel-foreground/25 bg-panel-foreground/10 px-5 text-sm font-semibold text-panel-foreground transition-colors hover:border-panel-foreground hover:bg-panel-foreground hover:text-panel"
+          >
+            {labels.loadMore}
+            <Plus aria-hidden="true" className="size-4" />
+          </button>
+        </div>
+      ) : null}
     </div>
   )
 }

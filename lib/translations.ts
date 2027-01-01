@@ -95,8 +95,9 @@ export const en = {
     prev: "Previous review",
     next: "Next review",
     goTo: "Go to review",
-    pauseAutoplay: "Pause review slideshow",
-    playAutoplay: "Play review slideshow",
+  pauseAutoplay: "Pause review slideshow",
+  playAutoplay: "Play review slideshow",
+  loadMore: "Load more reviews",
   },
   about: {
     heading: "About Dr. Khod",
@@ -308,8 +309,9 @@ export const hi: Dictionary = {
     prev: "पिछली समीक्षा",
     next: "अगली समीक्षा",
     goTo: "समीक्षा पर जाएँ",
-    pauseAutoplay: "समीक्षा स्लाइडशो रोकें",
-    playAutoplay: "समीक्षा स्लाइडशो चलाएँ",
+  pauseAutoplay: "समीक्षा स्लाइडशो रोकें",
+  playAutoplay: "समीक्षा स्लाइडशो चलाएँ",
+  loadMore: "और समीक्षाएँ दिखाएँ",
   },
   about: {
     heading: "डॉ. खोड के बारे में",

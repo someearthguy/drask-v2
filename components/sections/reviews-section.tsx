@@ -138,6 +138,7 @@ export async function ReviewsSection({
               ratingAria: t.reviews.ratingAria,
               viewOnGoogle: t.reviews.viewOnGoogle,
               readAll: t.reviews.readAll,
+              loadMore: t.reviews.loadMore,
               opensInNewTab: t.actions.opensInNewTab,
             }}
           />
