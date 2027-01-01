@@ -1,0 +1,609 @@
+<svg id="digestive-svg" viewBox="0 0 580 800" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Anatomically accurate diagram of the human digestive system inside a sculpted torso silhouette, anterior view">
+        <defs>
+          <!-- ===================== SHARED BODY GEOMETRY ===================== -->
+          <!-- Perfectly symmetrical mirrored adult torso (head, neck, trapezius, deltoids, arms, relaxed hands, torso, hips, upper thighs) -->
+          <path id="torso-contour" d="&#10;              M 290 18&#10;              C 264 18, 245 35, 244 63&#10;              C 243 81, 246 95, 250 107&#10;              C 252 117, 255 124, 259 129&#10;              C 266 139, 277 154, 290 154&#10;              C 303 154, 314 139, 321 129&#10;              C 325 124, 328 117, 330 107&#10;              C 334 95, 337 81, 336 63&#10;              C 335 35, 316 18, 290 18 Z&#10;            "/>
+
+          <path id="body-main-path" d="&#10;              M 260 132&#10;              C 260 152, 260 168, 256 177&#10;              C 249 189, 224 196, 198 201&#10;              C 172 206, 152 217, 144 236&#10;              C 141 243, 140 248, 140 254&#10;              C 138 278, 134 316, 128 358&#10;              C 125 381, 123 400, 122 414&#10;              C 117 434, 111 452, 110 468&#10;              C 109 496, 110 538, 108 588&#10;              C 104 602, 99 616, 98 632&#10;              C 97 648, 99 664, 102 676&#10;              C 104 684, 108 688, 111 686&#10;              C 113 689, 117 692, 120 690&#10;              C 123 692, 127 690, 129 684&#10;              C 132 673, 133 656, 134 644&#10;              C 138 646, 144 642, 146 632&#10;              C 147 624, 144 614, 139 606&#10;              C 136 600, 135 594, 136 588&#10;              C 141 548, 148 504, 152 468&#10;              C 155 446, 156 428, 158 414&#10;              C 164 378, 174 334, 186 294&#10;              C 184 312, 184 328, 184 342&#10;              C 184 360, 186 376, 189 390&#10;              C 192 406, 196 420, 196 434&#10;              C 196 456, 185 480, 179 504&#10;              C 173 530, 172 558, 172 586&#10;              C 172 618, 174 648, 176 675&#10;              C 179 718, 183 758, 186 798&#10;              L 278 798&#10;              C 281 756, 285 712, 288 682&#10;              C 289 679, 291 679, 292 682&#10;              C 295 712, 299 756, 302 798&#10;              L 394 798&#10;              C 397 758, 401 718, 404 675&#10;              C 406 648, 408 618, 408 586&#10;              C 408 558, 407 530, 401 504&#10;              C 395 480, 384 456, 384 434&#10;              C 384 420, 388 406, 391 390&#10;              C 394 376, 396 360, 396 342&#10;              C 396 328, 396 312, 394 294&#10;              C 406 334, 416 378, 422 414&#10;              C 424 428, 425 446, 428 468&#10;              C 432 504, 439 548, 444 588&#10;              C 445 594, 444 600, 441 606&#10;              C 436 614, 433 624, 434 632&#10;              C 436 642, 442 646, 446 644&#10;              C 447 656, 448 673, 451 684&#10;              C 453 690, 457 692, 460 690&#10;              C 463 692, 467 689, 469 686&#10;              C 472 688, 476 684, 478 676&#10;              C 481 664, 483 648, 482 632&#10;              C 481 616, 476 602, 472 588&#10;              C 470 538, 471 496, 470 468&#10;              C 469 452, 463 434, 458 414&#10;              C 457 400, 455 381, 452 358&#10;              C 446 316, 442 278, 440 254&#10;              C 440 248, 439 243, 436 236&#10;              C 428 217, 408 206, 382 201&#10;              C 356 196, 331 189, 324 177&#10;              C 320 168, 320 152, 320 132 Z&#10;            "/>
+
+          <path id="liver-path" d="&#10;              M 195 370&#10;              C 191 336, 212 318, 246 318&#10;              C 262 318, 273 322, 280 327&#10;              C 290 322, 307 324, 328 333&#10;              C 340 338, 347 344, 346 350&#10;              C 345 356, 328 366, 305 375&#10;              C 292 380, 283 383, 278 385&#10;              C 268 388, 252 392, 236 399&#10;              C 222 404, 210 412, 202 414&#10;              C 197 415, 194 406, 195 370 Z&#10;            "/>
+
+          <path id="stomach-path" d="&#10;              M 318 352&#10;              C 330 334, 352 328, 369 337&#10;              C 385 346, 391 372, 382 400&#10;              C 374 426, 350 442, 320 444&#10;              C 300 445, 285 438, 277 429&#10;              C 273 424, 273 416, 278 412&#10;              C 284 409, 296 410, 304 403&#10;              C 312 396, 311 375, 305 356 Z&#10;            "/>
+
+          <path id="pancreas-path" d="&#10;              M 256 444&#10;              C 260 432, 276 430, 290 438&#10;              C 298 443, 316 436, 339 428&#10;              C 356 422, 370 414, 379 412&#10;              C 385 411, 386 418, 380 426&#10;              C 371 437, 353 449, 328 457&#10;              C 308 463, 293 463, 285 470&#10;              C 277 477, 261 477, 256 467&#10;              C 252 460, 253 451, 256 444 Z&#10;            "/>
+
+          <!-- ===================== FILTERS ===================== -->
+          <filter id="blur-1-5" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="1.5"/>
+          </filter>
+          <filter id="blur-3" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="3"/>
+          </filter>
+          <filter id="blur-6" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="6"/>
+          </filter>
+          <filter id="blur-10" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="10"/>
+          </filter>
+
+          <!-- Subtle organic capsule micro-grain for liver, stomach & pancreas -->
+          <filter id="tissue-grain" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" seed="14" result="noise"/>
+            <feColorMatrix type="matrix" values="&#10;                0 0 0 0 0.24&#10;                0 0 0 0 0.09&#10;                0 0 0 0 0.05&#10;                0 0 0 0.08 0" in="noise" result="tinted"/>
+            <feComposite operator="in" in="tinted" in2="SourceGraphic"/>
+          </filter>
+
+          <!-- Ambient occlusion shadows for viscera -->
+          <filter id="organ-shadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="1" dy="3.5" stdDeviation="3.8" flood-color="#4A271B" flood-opacity="0.22"/>
+          </filter>
+
+          <filter id="soft-shadow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0.5" dy="2" stdDeviation="2.4" flood-color="#4A271B" flood-opacity="0.17"/>
+          </filter>
+
+          <filter id="hover-glow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#6E3825" flood-opacity="0.34"/>
+          </filter>
+
+          <filter id="selected-glow" x="-25%" y="-25%" width="150%" height="150%">
+            <feDropShadow dx="0" dy="0" stdDeviation="2" flood-color="#FFFDF9" flood-opacity="0.96"/>
+            <feDropShadow dx="0" dy="3" stdDeviation="7" flood-color="#5B2B1A" flood-opacity="0.46"/>
+          </filter>
+
+          <!-- ===================== TORSO SHADING & FADE ===================== -->
+          <!-- Vertical fade mask from y = 695 to y = 800 -->
+          <linearGradient id="torso-fade-grad" x1="290" y1="695" x2="290" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </linearGradient>
+
+          <mask id="torso-bottom-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="580" height="800">
+            <rect x="0" y="0" width="580" height="695" fill="#FFFFFF"/>
+            <rect x="0" y="695" width="580" height="105" fill="url(#torso-fade-grad)"/>
+          </mask>
+
+          <clipPath id="body-clip">
+            <use href="#body-main-path"/>
+          </clipPath>
+
+          <clipPath id="head-clip">
+            <use href="#torso-contour"/>
+          </clipPath>
+
+          <!-- Cylindrical horizontal base fill (warm neutral alabaster/stone-skin) -->
+          <linearGradient id="body-base-grad" x1="115" y1="320" x2="465" y2="320" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#E7DFD3"/>
+            <stop offset="22%" stop-color="#F6F2EC"/>
+            <stop offset="50%" stop-color="#EFE9E0"/>
+            <stop offset="78%" stop-color="#E4DBD0"/>
+            <stop offset="100%" stop-color="#D5C9B9"/>
+          </linearGradient>
+
+          <!-- Head ovoid cylindrical shading -->
+          <radialGradient id="head-grad" cx="272" cy="68" r="76" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F9F6F1"/>
+            <stop offset="48%" stop-color="#EFE9E0"/>
+            <stop offset="82%" stop-color="#E1D8CB"/>
+            <stop offset="100%" stop-color="#CFC3B3"/>
+          </radialGradient>
+
+          <linearGradient id="ear-grad-l" x1="234" y1="88" x2="248" y2="94" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F2EDE5"/>
+            <stop offset="100%" stop-color="#D7CBBB"/>
+          </linearGradient>
+
+          <linearGradient id="ear-grad-r" x1="332" y1="88" x2="346" y2="94" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#D7CBBB"/>
+            <stop offset="100%" stop-color="#CFC3B3"/>
+          </linearGradient>
+
+          <!-- Soft top-left (~10:30) key light highlight -->
+          <radialGradient id="body-key-light" cx="215" cy="240" r="290" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.58"/>
+            <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Diffused right-flank form shadow -->
+          <linearGradient id="right-flank-shadow" x1="318" y1="420" x2="412" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B9AA96" stop-opacity="0"/>
+            <stop offset="62%" stop-color="#B9AA96" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#9F8F7B" stop-opacity="0.40"/>
+          </linearGradient>
+
+          <!-- Subtle left-flank turn-away occlusion -->
+          <linearGradient id="left-flank-shadow" x1="170" y1="420" x2="215" y2="420" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B5A692" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="#B5A692" stop-opacity="0"/>
+          </linearGradient>
+
+          <!-- Torso exterior outline gradient (seamless bottom fade) -->
+          <linearGradient id="torso-outline-grad" x1="290" y1="20" x2="290" y2="800" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B9AEA0"/>
+            <stop offset="84%" stop-color="#B9AEA0"/>
+            <stop offset="100%" stop-color="#B9AEA0" stop-opacity="0"/>
+          </linearGradient>
+
+          <!-- Recessed abdominal cavity vignette behind organs -->
+          <radialGradient id="cavity-vignette" cx="290" cy="495" r="146" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B4A593" stop-opacity="0.34"/>
+            <stop offset="58%" stop-color="#C3B6A6" stop-opacity="0.16"/>
+            <stop offset="100%" stop-color="#CFC3B3" stop-opacity="0"/>
+          </radialGradient>
+
+          <!-- Ghost thoracic organ gradients -->
+          <linearGradient id="lung-grad" x1="290" y1="226" x2="290" y2="348" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#DED6CA" stop-opacity="0.58"/>
+            <stop offset="100%" stop-color="#C8BEB0" stop-opacity="0.36"/>
+          </linearGradient>
+
+          <!-- ===================== ORGAN GRADIENTS ===================== -->
+          <linearGradient id="esophagus-grad" x1="282" y1="150" x2="318" y2="150" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#B86354"/>
+            <stop offset="34%" stop-color="#EAA596"/>
+            <stop offset="68%" stop-color="#D78474"/>
+            <stop offset="100%" stop-color="#A45143"/>
+          </linearGradient>
+
+          <radialGradient id="liver-right-grad" cx="242" cy="342" r="118" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#C95E4A"/>
+            <stop offset="38%" stop-color="#9E3829"/>
+            <stop offset="76%" stop-color="#762318"/>
+            <stop offset="100%" stop-color="#55160E"/>
+          </radialGradient>
+
+          <linearGradient id="liver-left-grad" x1="280" y1="324" x2="348" y2="356" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#9C3728"/>
+            <stop offset="56%" stop-color="#7B2519"/>
+            <stop offset="100%" stop-color="#56170F"/>
+          </linearGradient>
+
+          <linearGradient id="falciform-grad" x1="276" y1="326" x2="288" y2="386" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F3DFD2"/>
+            <stop offset="58%" stop-color="#E4C5B2"/>
+            <stop offset="100%" stop-color="#C8A08B"/>
+          </linearGradient>
+
+          <radialGradient id="gb-grad" cx="224" cy="404" r="28" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A9CB72"/>
+            <stop offset="48%" stop-color="#6B8E3B"/>
+            <stop offset="84%" stop-color="#476422"/>
+            <stop offset="100%" stop-color="#344B17"/>
+          </radialGradient>
+
+          <linearGradient id="bile-duct-grad" x1="242" y1="366" x2="262" y2="454" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#85AB50"/>
+            <stop offset="100%" stop-color="#55752A"/>
+          </linearGradient>
+
+          <radialGradient id="stomach-base-grad" cx="332" cy="360" r="98" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F8C7BA"/>
+            <stop offset="40%" stop-color="#E48C79"/>
+            <stop offset="78%" stop-color="#C2614F"/>
+            <stop offset="100%" stop-color="#994233"/>
+          </radialGradient>
+
+          <radialGradient id="stomach-fundus-glow" cx="352" cy="348" r="40" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#FDE4DC" stop-opacity="0.65"/>
+            <stop offset="100%" stop-color="#FDE4DC" stop-opacity="0"/>
+          </radialGradient>
+
+          <linearGradient id="stomach-bottom-shade" x1="330" y1="402" x2="352" y2="446" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#7A2D21" stop-opacity="0"/>
+            <stop offset="100%" stop-color="#7A2D21" stop-opacity="0.44"/>
+          </linearGradient>
+
+          <linearGradient id="pancreas-base-grad" x1="256" y1="428" x2="380" y2="466" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F6D587"/>
+            <stop offset="50%" stop-color="#DFA842"/>
+            <stop offset="100%" stop-color="#B57D20"/>
+          </linearGradient>
+
+          <radialGradient id="pancreas-lobule-grad" cx="32%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#FCE9B8"/>
+            <stop offset="60%" stop-color="#E4AE49"/>
+            <stop offset="100%" stop-color="#B87E21"/>
+          </radialGradient>
+
+          <linearGradient id="duodenum-grad" x1="242" y1="416" x2="320" y2="488" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F1B7A7"/>
+            <stop offset="55%" stop-color="#E19280"/>
+            <stop offset="100%" stop-color="#C36F5D"/>
+          </linearGradient>
+
+          <radialGradient id="mesentery-recess" cx="290" cy="564" r="78" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#6B3127"/>
+            <stop offset="68%" stop-color="#844337"/>
+            <stop offset="100%" stop-color="#9A5446"/>
+          </radialGradient>
+
+          <radialGradient id="haustrum-grad" cx="34%" cy="28%" r="72%">
+            <stop offset="0%" stop-color="#F3C8AC"/>
+            <stop offset="46%" stop-color="#D98D67"/>
+            <stop offset="82%" stop-color="#B46744"/>
+            <stop offset="100%" stop-color="#944E30"/>
+          </radialGradient>
+
+          <radialGradient id="cecum-grad" cx="36%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F2C6A9"/>
+            <stop offset="52%" stop-color="#D58761"/>
+            <stop offset="100%" stop-color="#975031"/>
+          </radialGradient>
+
+          <linearGradient id="rectum-grad" x1="274" y1="642" x2="306" y2="642" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A15838"/>
+            <stop offset="32%" stop-color="#E8B08E"/>
+            <stop offset="66%" stop-color="#CE7F5A"/>
+            <stop offset="100%" stop-color="#934D2F"/>
+          </linearGradient>
+
+          <radialGradient id="epiploic-grad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#F9E5A8"/>
+            <stop offset="70%" stop-color="#E2BA64"/>
+            <stop offset="100%" stop-color="#BA8E39"/>
+          </radialGradient>
+
+          <clipPath id="liver-clip"><use href="#liver-path"/></clipPath>
+          <clipPath id="stomach-clip"><use href="#stomach-path"/></clipPath>
+          <clipPath id="pancreas-clip"><use href="#pancreas-path"/></clipPath>
+        </defs>
+
+        <!-- ================================================================= -->
+        <!-- 1. SCULPTED HUMAN TORSO SILHOUETTE & SURFACE ANATOMY              -->
+        <!-- ================================================================= -->
+        <g id="layer-torso" mask="url(#torso-bottom-mask)" aria-hidden="true">
+          <!-- Ears (behind head contour, anatomically placed at y = 76..108) -->
+          <g id="torso-ears">
+            <!-- Viewer's left ear -->
+            <path d="M 245 78 C 239 75, 235 81, 235 90 C 235 99, 239 107, 245 108 C 247 108, 248 106, 249 103" fill="url(#ear-grad-l)" stroke="#B9AEA0" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M 243 82 C 240 83, 239 89, 240 96 C 240.5 99, 242 102, 244 103" stroke="#B7AA9A" stroke-width="0.95" stroke-linecap="round" opacity="0.7"/>
+            <!-- Viewer's right ear (mirrored) -->
+            <path d="M 335 78 C 341 75, 345 81, 345 90 C 345 99, 341 107, 335 108 C 333 108, 332 106, 331 103" fill="url(#ear-grad-r)" stroke="#B9AEA0" stroke-width="1.25" stroke-linecap="round"/>
+            <path d="M 337 82 C 340 83, 341 89, 340 96 C 339.5 99, 338 102, 336 103" stroke="#A99B8B" stroke-width="0.95" stroke-linecap="round" opacity="0.72"/>
+          </g>
+
+          <!-- Main body fill & clipped 3D cylindrical form shading -->
+          <use href="#body-main-path" fill="url(#body-base-grad)"/>
+
+          <g clip-path="url(#body-clip)">
+            <!-- Soft top-left (~10:30) studio key light -->
+            <ellipse cx="218" cy="245" rx="280" ry="300" fill="url(#body-key-light)"/>
+
+            <!-- Diffused right-flank & left-flank cylindrical turn-away shading -->
+            <rect x="318" y="190" width="98" height="610" fill="url(#right-flank-shadow)"/>
+            <rect x="166" y="190" width="54" height="610" fill="url(#left-flank-shadow)"/>
+
+            <!-- Subtle right-arm & inner-arm cylindrical shading -->
+            <path d="M 442 252 C 454 340, 468 460, 466 600 L 490 600 L 490 240 Z" fill="#C4B6A4" opacity="0.28" filter="url(#blur-6)"/>
+            <path d="M 180 296 C 166 375, 148 490, 134 592 L 154 594 C 168 490, 186 375, 198 296 Z" fill="#B9AA96" opacity="0.22" filter="url(#blur-6)"/>
+            <path d="M 400 296 C 414 375, 432 490, 446 592 L 426 594 C 412 490, 394 375, 382 296 Z" fill="#A99A86" opacity="0.28" filter="url(#blur-6)"/>
+
+            <!-- Soft highlight along left deltoid, forearm & outer thigh -->
+            <path d="M 148 242 C 142 298, 132 370, 124 446 C 118 490, 118 538, 118 576" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" opacity="0.34" filter="url(#blur-6)"/>
+            <path d="M 182 548 C 179 606, 183 680, 192 760" stroke="#FFFFFF" stroke-width="12" stroke-linecap="round" opacity="0.32" filter="url(#blur-6)"/>
+
+            <!-- Subtle medial thigh shadow -->
+            <path d="M 290 676 C 282 710, 276 756, 272 800 L 308 800 C 304 756, 298 710, 290 676 Z" fill="#9E8E7A" opacity="0.24" filter="url(#blur-6)"/>
+
+            <!-- Soft downward-cast chin shadow on upper neck -->
+            <ellipse cx="290" cy="154" rx="30" ry="15" fill="#9B8B77" opacity="0.38" filter="url(#blur-6)"/>
+
+            <!-- Soft blurred ambient-occlusion shadows inside armpits (axillae) -->
+            <ellipse cx="184" cy="296" rx="14" ry="18" fill="#9C8C78" opacity="0.34" filter="url(#blur-6)"/>
+            <ellipse cx="396" cy="296" rx="14" ry="18" fill="#948470" opacity="0.38" filter="url(#blur-6)"/>
+
+            <!-- Subtle recessed abdominal cavity vignette shadow behind the GI organs -->
+            <ellipse cx="290" cy="496" rx="112" ry="172" fill="url(#cavity-vignette)"/>
+
+            <!-- Delicate surface anatomy cues (toggled with Guides) -->
+            <g class="guide-toggleable" id="layer-surface-cues">
+              <!-- Sternocleidomastoid (SCM) V-tendon hints converging to suprasternal notch -->
+              <path d="M 264 148 C 269 170, 276 190, 286 206" stroke="#B7A896" stroke-width="2.4" stroke-linecap="round" opacity="0.38" filter="url(#blur-1-5)"/>
+              <path d="M 316 148 C 311 170, 304 190, 294 206" stroke="#A99A88" stroke-width="2.6" stroke-linecap="round" opacity="0.42" filter="url(#blur-1-5)"/>
+              <!-- Suprasternal (jugular) notch soft hollow -->
+              <ellipse cx="290" cy="208" rx="6.5" ry="4" fill="#AE9E8B" opacity="0.32" filter="url(#blur-1-5)"/>
+
+              <!-- Natural S-curved clavicles (collarbones) with upper ridge highlight & subclavicular shadow -->
+              <!-- Left clavicle (viewer's left) -->
+              <path d="M 284 210 C 262 204, 232 200, 178 206" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity="0.62" filter="url(#blur-1-5)"/>
+              <path d="M 284 212 C 262 207, 232 203, 179 209" stroke="#B2A391" stroke-width="2.6" stroke-linecap="round" opacity="0.40" filter="url(#blur-1-5)"/>
+              <!-- Right clavicle (viewer's right) -->
+              <path d="M 296 210 C 318 204, 348 200, 402 206" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" opacity="0.48" filter="url(#blur-1-5)"/>
+              <path d="M 296 212 C 318 207, 348 203, 401 209" stroke="#A69785" stroke-width="2.6" stroke-linecap="round" opacity="0.44" filter="url(#blur-1-5)"/>
+
+              <!-- Very faint, tasteful, gender-neutral pectoral & sternum contour shading -->
+              <path d="M 290 218 L 290 310" stroke="#B8A997" stroke-width="2" stroke-linecap="round" opacity="0.22" filter="url(#blur-3)"/>
+              <path d="M 196 286 C 216 302, 248 306, 276 298" stroke="#B2A391" stroke-width="3.2" stroke-linecap="round" opacity="0.24" filter="url(#blur-3)"/>
+              <path d="M 384 286 C 364 302, 332 306, 304 298" stroke="#A89886" stroke-width="3.2" stroke-linecap="round" opacity="0.26" filter="url(#blur-3)"/>
+
+              <!-- Subtle ASIS & inguinal ligament creases -->
+              <path d="M 198 568 C 222 596, 248 624, 272 650" stroke="#B0A18F" stroke-width="1.4" stroke-linecap="round" opacity="0.52"/>
+              <path d="M 382 568 C 358 596, 332 624, 308 650" stroke="#A49583" stroke-width="1.4" stroke-linecap="round" opacity="0.56"/>
+              <circle cx="198" cy="568" r="2.2" fill="#FFFFFF" opacity="0.42" filter="url(#blur-1-5)"/>
+              <circle cx="382" cy="568" r="2.2" fill="#B5A694" opacity="0.28" filter="url(#blur-1-5)"/>
+            </g>
+          </g>
+
+          <!-- Main body exterior outline -->
+          <use href="#body-main-path" stroke="url(#torso-outline-grad)" stroke-width="1.35" stroke-linejoin="round" stroke-linecap="round"/>
+
+          <!-- Crisp, soft anterior axillary folds (armpit creases) curving inward onto upper chest -->
+          <path d="M 186 294 C 188 282, 193 272, 200 264" stroke="#B4A798" stroke-width="1.2" stroke-linecap="round" opacity="0.78"/>
+          <path d="M 394 294 C 392 282, 387 272, 380 264" stroke="#ACA091" stroke-width="1.2" stroke-linecap="round" opacity="0.80"/>
+
+          <!-- Subtle finger separation lines on relaxed hands -->
+          <g stroke="#B8AC9D" stroke-width="0.95" stroke-linecap="round" opacity="0.65">
+            <!-- Left hand (viewer's left) -->
+            <path d="M 111 686 C 111 672, 111 658, 112 646"/>
+            <path d="M 120 690 C 120 674, 120 658, 121 644"/>
+            <path d="M 134 644 C 132 634, 130 624, 128 616"/>
+            <!-- Right hand (viewer's right) -->
+            <path d="M 469 686 C 469 672, 469 658, 468 646"/>
+            <path d="M 460 690 C 460 674, 460 658, 459 644"/>
+            <path d="M 446 644 C 448 634, 450 624, 452 616"/>
+          </g>
+
+          <!-- Head silhouette (drawn over upper neck for crisp jawline & chin) -->
+          <use href="#torso-contour" fill="url(#head-grad)" stroke="#B9AEA0" stroke-width="1.35" stroke-linejoin="round"/>
+          <g clip-path="url(#head-clip)">
+            <!-- Subtle forehead/temple highlight -->
+            <ellipse cx="268" cy="54" rx="22" ry="28" fill="#FFFFFF" opacity="0.34" filter="url(#blur-6)"/>
+            <!-- Subtle right-cheek/jawline form shadow -->
+            <path d="M 328 38 C 338 66, 336 108, 314 142 L 342 142 L 342 38 Z" fill="#A99A86" opacity="0.22" filter="url(#blur-6)"/>
+          </g>
+
+          <!-- Faint ghost thoracic & skeletal orientation guides (toggleable) -->
+          <g id="layer-torso-guides" class="guide-toggleable">
+            <!-- Subtle trachea with delicate cartilaginous C-rings bifurcating into main bronchi -->
+            <g opacity="0.40" stroke="#9F9486" stroke-width="0.95" stroke-linecap="round">
+              <path d="M 283 158 L 283 248 L 266 264 M 297 158 L 297 248 L 314 264"/>
+              <path d="M 284 168 H 296 M 284 177 H 296 M 284 186 H 296 M 284 195 H 296 M 284 204 H 296 M 284 213 H 296 M 284 222 H 296 M 284 231 H 296 M 284 240 H 296"/>
+            </g>
+
+            <!-- Translucent ghost lungs -->
+            <!-- Right lung (viewer's left, slightly higher base over liver) -->
+            <g opacity="0.62">
+              <path d="M 275 228 C 258 218, 226 238, 208 272 C 194 298, 190 324, 196 340 C 212 324, 240 315, 270 321 C 275 294, 277 258, 275 228 Z" fill="url(#lung-grad)" stroke="#B8AEA0" stroke-width="0.9"/>
+              <!-- Subtle fissure hints -->
+              <path d="M 204 286 C 226 284, 250 286, 272 289 M 214 322 C 234 309, 254 296, 272 289" stroke="#B0A698" stroke-width="0.75" opacity="0.7"/>
+            </g>
+            <!-- Left lung (viewer's right, narrower with cardiac notch) -->
+            <g opacity="0.62">
+              <path d="M 305 228 C 322 218, 354 238, 372 272 C 386 298, 390 328, 384 346 C 368 330, 344 323, 322 328 C 328 313, 330 295, 320 282 C 312 270, 305 250, 305 228 Z" fill="url(#lung-grad)" stroke="#B8AEA0" stroke-width="0.9"/>
+              <path d="M 374 294 C 356 309, 340 320, 324 327" stroke="#B0A698" stroke-width="0.75" opacity="0.7"/>
+            </g>
+
+            <!-- Faint ghost heart silhouette tilted subtly toward viewer's right -->
+            <path d="M 294 264 C 278 264, 272 282, 278 302 C 286 320, 314 332, 330 326 C 342 321, 344 304, 334 288 C 324 271, 308 264, 294 264 Z" fill="#D0C7BA" stroke="#B2A89A" stroke-width="0.9" opacity="0.54"/>
+
+            <!-- Delicate ghost ribcage anterior arcs & costal arch (subcostal margin) -->
+            <g stroke="#B8AEA0" stroke-width="0.85" stroke-linecap="round" opacity="0.42">
+              <!-- Upper/mid rib pairs -->
+              <path d="M 206 254 C 230 264, 258 268, 282 268 M 374 254 C 350 264, 322 268, 298 268"/>
+              <path d="M 196 278 C 224 290, 256 295, 282 294 M 384 278 C 356 290, 324 295, 298 294"/>
+              <path d="M 191 304 C 222 316, 256 322, 282 320 M 389 304 C 358 316, 324 322, 298 320"/>
+              <path d="M 189 332 C 218 344, 250 350, 274 342 M 391 332 C 362 344, 330 350, 306 342"/>
+              <!-- Lower costal arch / subcostal margin framing liver & stomach -->
+              <path d="M 191 364 C 198 386, 212 396, 232 390 C 254 382, 274 358, 290 330 C 306 358, 326 382, 348 390 C 368 396, 382 386, 389 364" stroke-width="1.05" opacity="0.55"/>
+            </g>
+
+            <!-- Graceful double-domed diaphragm cupola (right dome higher at y=316, left dome at y=326) -->
+            <path d="M 192 344 C 208 316, 248 308, 290 326 C 328 318, 368 326, 388 350" stroke="#A4998A" stroke-width="1.25" stroke-dasharray="4 3.5" stroke-linecap="round" opacity="0.72"/>
+          </g>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 2. FOOD PIPE (OESOPHAGUS)                                         -->
+        <!-- ================================================================= -->
+        <g id="organ-esophagus" class="organ-layer" data-organ="esophagus" role="button" tabindex="0" aria-label="Food pipe (Oesophagus)">
+          <title>Food pipe</title>
+          <!-- Wide transparent hit area -->
+          <path d="M 290 148 L 290 238 C 290 280, 296 312, 312 352" stroke="transparent" stroke-width="28" stroke-linecap="round"/>
+          <path d="&#10;              M 283 148&#10;              L 283 238&#10;              C 283 280, 289 314, 305 354&#10;              L 319 351&#10;              C 303 310, 297 278, 297 238&#10;              L 297 148&#10;              C 297 144, 283 144, 283 148 Z&#10;            " fill="url(#esophagus-grad)" stroke="#854437" stroke-width="1.05" stroke-linejoin="round" filter="url(#soft-shadow)"/>
+          <!-- Subtle longitudinal muscle striations -->
+          <path d="M 288 156 L 288 238 C 288 274, 293 306, 307 342 M 293 156 L 293 238 C 293 272, 298 302, 311 338" stroke="#8A473A" stroke-width="0.65" stroke-linecap="round" opacity="0.28"/>
+          <!-- Soft specular highlight -->
+          <path d="M 286.5 156 L 286.5 238 C 286.5 270, 291 298, 302 332" stroke="#FAD6CC" stroke-width="2.2" stroke-linecap="round" opacity="0.6" filter="url(#blur-1-5)"/>
+          <!-- Diaphragmatic hiatus cue -->
+          <path d="M 294 326 C 300 330, 308 329, 314 324" stroke="#7A3A2E" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 3. DUODENAL C-LOOP (posterior segment of small-intestine)         -->
+        <!-- ================================================================= -->
+        <g id="organ-small-intestine-duodenum" class="organ-layer" data-organ="small-intestine" aria-hidden="true">
+          <path d="M 276 420 C 258 416, 245 422, 244 440 C 243 460, 248 480, 266 484 C 290 488, 316 472, 322 494" stroke="#482119" stroke-width="22" stroke-linecap="round" stroke-linejoin="round" opacity="0.16" transform="translate(1.2, 2.6)" filter="url(#blur-1-5)"/>
+          <path d="M 276 420 C 258 416, 245 422, 244 440 C 243 460, 248 480, 266 484 C 290 488, 316 472, 322 494" stroke="#834336" stroke-width="19.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 276 420 C 258 416, 245 422, 244 440 C 243 460, 248 480, 266 484 C 290 488, 316 472, 322 494" stroke="url(#duodenum-grad)" stroke-width="17.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 276 420 C 258 416, 245 422, 244 440 C 243 460, 248 480, 266 484 C 290 488, 316 472, 322 494" stroke="#A85747" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.32" transform="translate(2, 2.6)"/>
+          <path d="M 272 416 C 256 413, 243 420, 241 438 C 240 456, 245 476, 263 480 C 282 484, 302 475, 312 479" stroke="#FCE0D7" stroke-width="3.6" stroke-linecap="round" opacity="0.5" filter="url(#blur-1-5)"/>
+          <!-- Subtle plicae circulares fold ticks -->
+          <path d="M 239 440 C 242 438, 246 438, 250 440 M 239 450 C 242 448, 246 448, 250 450 M 241 460 C 244 458, 248 458, 252 460 M 246 470 C 249 468, 253 468, 257 470 M 262 480 C 264 477, 268 477, 270 480" stroke="#8E4D40" stroke-width="0.85" stroke-linecap="round" opacity="0.36"/>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 4. PANCREAS (retroperitoneal, lobulated acinar texture)           -->
+        <!-- ================================================================= -->
+        <g id="organ-pancreas" class="organ-layer" data-organ="pancreas" role="button" tabindex="0" aria-label="Pancreas">
+          <title>Pancreas</title>
+          <use href="#pancreas-path" fill="url(#pancreas-base-grad)" stroke="#825A14" stroke-width="1.1" stroke-linejoin="round" filter="url(#organ-shadow)"/>
+          <g id="pancreas-lobules" clip-path="url(#pancreas-clip)" aria-hidden="true"><ellipse cx="265" cy="445.1" rx="6.6" ry="6.1" transform="rotate(-14 265 445.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="263.4" cy="443.5" rx="2.3" ry="1.7" transform="rotate(-14 265 445.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="267.5" cy="447.2" rx="6.7" ry="3.7" transform="rotate(14.4 267.5 447.2)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="265.8" cy="446.2" rx="2.3" ry="1" transform="rotate(14.4 267.5 447.2)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="261.6" cy="457.6" rx="6.5" ry="5.6" transform="rotate(-32.4 261.6 457.6)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="260" cy="456.1" rx="2.3" ry="1.6" transform="rotate(-32.4 261.6 457.6)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="267" cy="461.8" rx="6.8" ry="4.5" transform="rotate(-30.5 267 461.8)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="265.3" cy="460.6" rx="2.4" ry="1.3" transform="rotate(-30.5 267 461.8)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="265.6" cy="469.1" rx="6.3" ry="4.6" transform="rotate(15 265.6 469.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="264" cy="467.9" rx="2.2" ry="1.3" transform="rotate(15 265.6 469.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="275.9" cy="442" rx="7" ry="5.6" transform="rotate(-16.3 275.9 442)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="274.2" cy="440.5" rx="2.4" ry="1.6" transform="rotate(-16.3 275.9 442)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="278.5" cy="451.3" rx="6.2" ry="3.7" transform="rotate(-41.6 278.5 451.3)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="277" cy="450.3" rx="2.2" ry="1" transform="rotate(-41.6 278.5 451.3)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="272.6" cy="457.1" rx="7.1" ry="6.1" transform="rotate(6.1 272.6 457.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="270.8" cy="455.5" rx="2.5" ry="1.7" transform="rotate(6.1 272.6 457.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="278" cy="462.6" rx="6" ry="3.7" transform="rotate(0.6 278 462.6)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="276.5" cy="461.6" rx="2.1" ry="1" transform="rotate(0.6 278 462.6)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="276.7" cy="472.1" rx="7.3" ry="5.7" transform="rotate(-43.5 276.7 472.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="274.9" cy="470.6" rx="2.6" ry="1.6" transform="rotate(-43.5 276.7 472.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="287.9" cy="442.4" rx="5.9" ry="4.5" transform="rotate(-9.5 287.9 442.4)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="286.4" cy="441.2" rx="2.1" ry="1.3" transform="rotate(-9.5 287.9 442.4)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="290.6" cy="449.1" rx="7.4" ry="4.7" transform="rotate(12.6 290.6 449.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="288.8" cy="447.9" rx="2.6" ry="1.3" transform="rotate(12.6 290.6 449.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="284.6" cy="452.3" rx="5.7" ry="5.5" transform="rotate(-35.7 284.6 452.3)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="283.2" cy="450.9" rx="2" ry="1.5" transform="rotate(-35.7 284.6 452.3)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="290" cy="462.1" rx="7.5" ry="3.8" transform="rotate(-26.6 290 462.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="288.1" cy="461.1" rx="2.6" ry="1.1" transform="rotate(-26.6 290 462.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="288.7" cy="463.3" rx="5.6" ry="6.1" transform="rotate(15.8 288.7 463.3)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="287.3" cy="461.7" rx="2" ry="1.7" transform="rotate(15.8 288.7 463.3)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="299.8" cy="440.5" rx="7.7" ry="3.7" transform="rotate(-20.7 299.8 440.5)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="297.9" cy="439.5" rx="2.7" ry="1" transform="rotate(-20.7 299.8 440.5)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="302.6" cy="443.4" rx="5.5" ry="5.7" transform="rotate(-39.5 302.6 443.4)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="301.2" cy="441.9" rx="1.9" ry="1.6" transform="rotate(-39.5 302.6 443.4)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="296.6" cy="454.8" rx="7.8" ry="4.4" transform="rotate(9.2 296.6 454.8)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="294.7" cy="453.7" rx="2.7" ry="1.2" transform="rotate(9.2 296.6 454.8)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="301.9" cy="456.9" rx="5.4" ry="4.7" transform="rotate(-3.5 301.9 456.9)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="300.5" cy="455.7" rx="1.9" ry="1.3" transform="rotate(-3.5 301.9 456.9)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="309.6" cy="435.1" rx="7.9" ry="5.5" transform="rotate(-44 309.6 435.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="307.6" cy="433.7" rx="2.8" ry="1.5" transform="rotate(-44 309.6 435.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="311.8" cy="440.4" rx="5.3" ry="3.8" transform="rotate(-5.1 311.8 440.4)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="310.5" cy="439.4" rx="1.9" ry="1.1" transform="rotate(-5.1 311.8 440.4)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="314.7" cy="450.3" rx="8" ry="6.1" transform="rotate(10.2 314.7 450.3)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="312.7" cy="448.7" rx="2.8" ry="1.7" transform="rotate(10.2 314.7 450.3)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="308.6" cy="452.8" rx="5.2" ry="3.7" transform="rotate(-38.6 308.6 452.8)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="307.3" cy="451.8" rx="1.8" ry="1" transform="rotate(-38.6 308.6 452.8)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="328.4" cy="429.7" rx="8.1" ry="5.8" transform="rotate(-22.4 328.4 429.7)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="326.4" cy="428.2" rx="2.8" ry="1.6" transform="rotate(-22.4 328.4 429.7)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="322.7" cy="437.9" rx="5.1" ry="4.4" transform="rotate(16 322.7 437.9)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="321.4" cy="436.8" rx="1.8" ry="1.2" transform="rotate(16 322.7 437.9)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="324.7" cy="445.1" rx="8.2" ry="4.8" transform="rotate(-25 324.7 445.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="322.7" cy="443.9" rx="2.9" ry="1.3" transform="rotate(-25 324.7 445.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="327.7" cy="449.6" rx="5" ry="5.4" transform="rotate(-36.8 327.7 449.6)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="326.5" cy="448.2" rx="1.8" ry="1.5" transform="rotate(-36.8 327.7 449.6)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="335.7" cy="424.4" rx="8.2" ry="3.8" transform="rotate(11.8 335.7 424.4)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="333.7" cy="423.4" rx="2.9" ry="1.1" transform="rotate(11.8 335.7 424.4)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="341.4" cy="434.5" rx="4.9" ry="6.1" transform="rotate(-7.8 341.4 434.5)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="340.2" cy="432.9" rx="1.7" ry="1.7" transform="rotate(-7.8 341.4 434.5)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="335.7" cy="438.3" rx="8.3" ry="3.6" transform="rotate(-43.8 335.7 438.3)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="333.6" cy="437.4" rx="2.9" ry="1" transform="rotate(-43.8 335.7 438.3)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="337.7" cy="445.2" rx="4.9" ry="5.8" transform="rotate(-0.9 337.7 445.2)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="336.5" cy="443.7" rx="1.7" ry="1.6" transform="rotate(-0.9 337.7 445.2)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="351.8" cy="419.1" rx="8.3" ry="4.3" transform="rotate(7.3 351.8 419.1)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="349.7" cy="418" rx="2.9" ry="1.2" transform="rotate(7.3 351.8 419.1)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="349.7" cy="429.5" rx="4.9" ry="4.9" transform="rotate(-40.9 349.7 429.5)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="348.5" cy="428.2" rx="1.7" ry="1.4" transform="rotate(-40.9 349.7 429.5)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="355.4" cy="430.9" rx="8.4" ry="5.4" transform="rotate(-17.9 355.4 430.9)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="353.3" cy="429.5" rx="2.9" ry="1.5" transform="rotate(-17.9 355.4 430.9)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="349.8" cy="439.9" rx="4.8" ry="3.9" transform="rotate(15.4 349.8 439.9)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="348.6" cy="438.9" rx="1.7" ry="1.1" transform="rotate(15.4 349.8 439.9)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="367.6" cy="415" rx="8.4" ry="6.1" transform="rotate(-29.1 367.6 415)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="365.5" cy="413.4" rx="2.9" ry="1.7" transform="rotate(-29.1 367.6 415)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="364.8" cy="426.2" rx="4.8" ry="3.6" transform="rotate(-33.7 364.8 426.2)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="363.6" cy="425.3" rx="1.7" ry="1" transform="rotate(-33.7 364.8 426.2)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="362.6" cy="429" rx="8.4" ry="5.9" transform="rotate(13.8 362.6 429)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="360.5" cy="427.5" rx="2.9" ry="1.7" transform="rotate(13.8 362.6 429)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="377.9" cy="411.6" rx="4.8" ry="4.3" transform="rotate(-12.3 377.9 411.6)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.8"/><ellipse cx="376.7" cy="410.5" rx="1.7" ry="1.2" transform="rotate(-12.3 377.9 411.6)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="372.6" cy="420.9" rx="8.4" ry="4.9" transform="rotate(-42.9 372.6 420.9)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="0.9"/><ellipse cx="370.5" cy="419.6" rx="2.9" ry="1.4" transform="rotate(-42.9 372.6 420.9)" fill="#FFF4D4" opacity="0.48"/><ellipse cx="378.6" cy="422.9" rx="4.8" ry="5.3" transform="rotate(3 378.6 422.9)" fill="url(#pancreas-lobule-grad)" stroke="#9A6616" stroke-width="0.6" opacity="1"/><ellipse cx="377.4" cy="421.5" rx="1.7" ry="1.5" transform="rotate(3 378.6 422.9)" fill="#FFF4D4" opacity="0.48"/></g>
+          <g clip-path="url(#pancreas-clip)" aria-hidden="true">
+            <rect x="250" y="408" width="138" height="72" fill="#8B5A0E" opacity="0.06" filter="url(#tissue-grain)"/>
+            <!-- Main pancreatic duct (Wirsung) -->
+            <path d="M 375 419 C 352 430, 318 444, 286 450 C 272 452, 261 456, 252 457" stroke="#B27A1C" stroke-width="3.2" stroke-linecap="round" opacity="0.34"/>
+            <path d="M 375 419 C 352 430, 318 444, 286 450 C 272 452, 261 456, 252 457" stroke="#FFF8DE" stroke-width="1.7" stroke-linecap="round" opacity="0.82"/>
+            <!-- Accessory duct (Santorini) -->
+            <path d="M 275 451 C 268 445, 261 441, 254 440" stroke="#FFF8DE" stroke-width="1.1" stroke-linecap="round" opacity="0.58"/>
+            <!-- Soft cast shadow from overlying stomach -->
+            <path d="M 274 428 C 296 426, 330 418, 376 410 L 372 430 C 338 444, 300 448, 274 440 Z" fill="#6B3C0C" opacity="0.22" filter="url(#blur-3)"/>
+          </g>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 5. GALLBLADDER & BILIARY TREE                                     -->
+        <!-- ================================================================= -->
+        <g id="organ-gallbladder" class="organ-layer" data-organ="gallbladder" role="button" tabindex="0" aria-label="Gallbladder and bile duct">
+          <title>Gallbladder and bile duct</title>
+          <path d="M 218 420 L 248 394 L 260 400 L 254 456" stroke="transparent" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Right & left hepatic ducts (tucked under liver) -->
+          <path d="M 248 368 L 259 384 L 270 370" stroke="#2D4214" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 248 368 L 259 384 L 270 370" stroke="url(#bile-duct-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Cystic duct + common hepatic duct -->
+          <path d="M 243 393 C 248 391, 251 396, 259 398 M 259 384 L 259 410" stroke="#2D4214" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 243 393 C 248 391, 251 396, 259 398 M 259 384 L 259 410" stroke="url(#bile-duct-grad)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Retroduodenal CBD (dashed behind D1) -->
+          <path d="M 259 410 C 259 417, 258 423, 256 428" stroke="#466323" stroke-width="3" stroke-dasharray="2.8 2.2" stroke-linecap="round" opacity="0.72"/>
+
+          <!-- Lower CBD entering medial D2 (ampulla of Vater) -->
+          <path d="M 256 428 C 255 439, 254 449, 251 453 C 249 455, 247 455, 245 454" stroke="#2D4214" stroke-width="4.8" stroke-linecap="round"/>
+          <path d="M 256 428 C 255 439, 254 449, 251 453 C 249 455, 247 455, 245 454" stroke="url(#bile-duct-grad)" stroke-width="2.8" stroke-linecap="round"/>
+
+          <!-- Pear-shaped gallbladder -->
+          <path d="&#10;              M 213 408&#10;              C 206 416, 210 428, 222 426&#10;              C 232 423, 240 410, 246 400&#10;              C 249 396, 250 392, 247 390&#10;              C 244 388, 239 390, 233 395&#10;              C 226 401, 219 402, 213 408 Z&#10;            " fill="url(#gb-grad)" stroke="#2D4214" stroke-width="1.1" stroke-linejoin="round" filter="url(#organ-shadow)"/>
+          <path d="M 216 414 C 219 407, 227 402, 236 398" stroke="#D2E8AE" stroke-width="2.5" stroke-linecap="round" opacity="0.72" filter="url(#blur-1-5)"/>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 6. STOMACH (viewer's right, J-shaped)                             -->
+        <!-- ================================================================= -->
+        <g id="organ-stomach" class="organ-layer" data-organ="stomach" role="button" tabindex="0" aria-label="Stomach">
+          <title>Stomach</title>
+          <use href="#stomach-path" fill="url(#stomach-base-grad)" stroke="#824034" stroke-width="1.15" stroke-linejoin="round" filter="url(#organ-shadow)"/>
+          <g clip-path="url(#stomach-clip)" aria-hidden="true">
+            <rect x="270" y="326" width="124" height="122" fill="#B55A4A" opacity="0.06" filter="url(#tissue-grain)"/>
+            <ellipse cx="350" cy="349" rx="38" ry="30" fill="url(#stomach-fundus-glow)"/>
+            <rect x="270" y="388" width="124" height="60" fill="url(#stomach-bottom-shade)"/>
+            <!-- Soft cast shadow from overlying left lobe of liver -->
+            <path d="M 302 348 C 316 348, 334 348, 348 355 C 338 366, 322 376, 302 382 Z" fill="#5A1E15" opacity="0.28" filter="url(#blur-3)"/>
+            <!-- Subtle curvature/rugae shading lines -->
+            <path d="M 360 384 C 350 408, 330 422, 304 424 M 348 380 C 338 398, 322 410, 302 414 M 365 400 C 354 418, 336 430, 314 434" stroke="#8F3C2E" stroke-width="1.4" stroke-linecap="round" opacity="0.22" filter="url(#blur-1-5)"/>
+            <!-- Wet specular highlight -->
+            <path d="M 350 340 C 369 342, 381 360, 378 384 C 376 398, 369 410, 358 418" stroke="#FDE4DC" stroke-width="5.5" stroke-linecap="round" opacity="0.46" filter="url(#blur-3)"/>
+            <path d="M 356 342 C 370 346, 378 359, 377 376" stroke="#FFF3EF" stroke-width="2" stroke-linecap="round" opacity="0.62" filter="url(#blur-1-5)"/>
+          </g>
+          <!-- Pyloric sphincter crease -->
+          <path d="M 278 413 C 276 418, 276 424, 280 429" stroke="#7B3A2E" stroke-width="1.1" stroke-linecap="round" opacity="0.6"/>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 7. LIVER (mainly viewer's left, rich mahogany)                    -->
+        <!-- ================================================================= -->
+        <g id="organ-liver" class="organ-layer" data-organ="liver" role="button" tabindex="0" aria-label="Liver">
+          <title>Liver</title>
+          <!-- Soft cast shadow onto gallbladder & stomach -->
+          <path d="M 200 412 C 216 404, 242 396, 278 386 C 308 378, 335 364, 345 352 L 347 358 C 335 371, 308 385, 278 394 C 244 404, 220 412, 206 417 Z" fill="#3B100A" opacity="0.26" filter="url(#blur-3)"/>
+          <use href="#liver-path" fill="url(#liver-right-grad)" stroke="#521911" stroke-width="1.2" stroke-linejoin="round" filter="url(#organ-shadow)"/>
+          <g clip-path="url(#liver-clip)" aria-hidden="true">
+            <!-- Left lobe distinct shading plane -->
+            <path d="M 280 326 C 290 321, 307 324, 328 333 C 340 338, 347 344, 346 350 C 345 356, 328 366, 305 375 C 292 380, 283 383, 278 385 C 283 366, 283 346, 280 326 Z" fill="url(#liver-left-grad)"/>
+            <rect x="190" y="316" width="160" height="102" fill="#4A120A" opacity="0.07" filter="url(#tissue-grain)"/>
+            <!-- Visceral inferior margin shadow -->
+            <path d="M 198 408 C 212 399, 236 389, 264 380 C 292 371, 322 362, 342 348" stroke="#380D07" stroke-width="6.5" stroke-linecap="round" opacity="0.38" filter="url(#blur-3)"/>
+            <!-- Glossy blurred capsule highlights -->
+            <path d="M 205 366 C 204 340, 220 326, 246 324 C 258 323, 266 326, 272 330" stroke="#E69280" stroke-width="6.5" stroke-linecap="round" opacity="0.42" filter="url(#blur-3)"/>
+            <path d="M 207 358 C 207 339, 221 328, 242 326" stroke="#F7C2B6" stroke-width="2.2" stroke-linecap="round" opacity="0.54" filter="url(#blur-1-5)"/>
+            <path d="M 294 332 C 308 333, 322 338, 332 344" stroke="#DC8674" stroke-width="3.8" stroke-linecap="round" opacity="0.34" filter="url(#blur-3)"/>
+            <!-- Umbilical fissure shadow -->
+            <path d="M 279 327 C 283 346, 283 366, 278 385" stroke="#360C07" stroke-width="3.4" stroke-linecap="round" opacity="0.38" filter="url(#blur-1-5)"/>
+          </g>
+          <!-- Falciform ligament & round ligament hint -->
+          <path d="M 278 326 C 282 346, 282 366, 277 385 C 279 387, 281 386, 282 383 C 286 365, 286 346, 282 326 Z" fill="url(#falciform-grad)" stroke="#5D1E15" stroke-width="0.75" stroke-linejoin="round"/>
+          <ellipse cx="279.5" cy="385" rx="2.3" ry="1.6" fill="#E9CBB9" stroke="#5D1E15" stroke-width="0.65"/>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 8. SMALL INTESTINE (JEJUNUM, ILEUM) & APPENDIX                    -->
+        <!-- ================================================================= -->
+        <g id="organ-small-intestine" class="organ-layer" data-organ="small-intestine" role="button" tabindex="0" aria-label="Small intestine and appendix">
+          <title>Small intestine and appendix</title>
+          <rect x="226" y="512" width="128" height="104" rx="34" fill="url(#mesentery-recess)"/>
+          <g id="small-bowel-loops" aria-hidden="true"><g><path d="M 320 518 C 322 532, 302 538, 280 534" stroke="#421A13" stroke-width="23.3" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 320 518 C 322 532, 302 538, 280 534" stroke="#7C3D31" stroke-width="20.3" stroke-linecap="round"/><path d="M 320 518 C 322 532, 302 538, 280 534" stroke="#E89888" stroke-width="18.5" stroke-linecap="round"/><path d="M 320 518 C 322 532, 302 538, 280 534" stroke="#B35E4E" stroke-width="8.1" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 320 518 C 322 532, 302 538, 280 534" stroke="#FDE3DB" stroke-width="4.6" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 276 530 C 252 524, 232 528, 230 542" stroke="#421A13" stroke-width="23.3" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 276 530 C 252 524, 232 528, 230 542" stroke="#7C3D31" stroke-width="20.3" stroke-linecap="round"/><path d="M 276 530 C 252 524, 232 528, 230 542" stroke="#E89888" stroke-width="18.5" stroke-linecap="round"/><path d="M 276 530 C 252 524, 232 528, 230 542" stroke="#B35E4E" stroke-width="8.1" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 276 530 C 252 524, 232 528, 230 542" stroke="#FDE3DB" stroke-width="4.6" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 324 520 C 344 518, 352 530, 348 548" stroke="#421A13" stroke-width="22.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 324 520 C 344 518, 352 530, 348 548" stroke="#7C3D31" stroke-width="19.8" stroke-linecap="round"/><path d="M 324 520 C 344 518, 352 530, 348 548" stroke="#E89888" stroke-width="18" stroke-linecap="round"/><path d="M 324 520 C 344 518, 352 530, 348 548" stroke="#B35E4E" stroke-width="7.9" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 324 520 C 344 518, 352 530, 348 548" stroke="#FDE3DB" stroke-width="4.5" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 230 544 C 228 564, 244 568, 266 560" stroke="#421A13" stroke-width="22.4" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 230 544 C 228 564, 244 568, 266 560" stroke="#7C3D31" stroke-width="19.4" stroke-linecap="round"/><path d="M 230 544 C 228 564, 244 568, 266 560" stroke="#E89888" stroke-width="17.6" stroke-linecap="round"/><path d="M 230 544 C 228 564, 244 568, 266 560" stroke="#B35E4E" stroke-width="7.7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 230 544 C 228 564, 244 568, 266 560" stroke="#FDE3DB" stroke-width="4.4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 348 550 C 352 570, 338 576, 316 568" stroke="#421A13" stroke-width="22.2" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 348 550 C 352 570, 338 576, 316 568" stroke="#7C3D31" stroke-width="19.2" stroke-linecap="round"/><path d="M 348 550 C 352 570, 338 576, 316 568" stroke="#E89888" stroke-width="17.4" stroke-linecap="round"/><path d="M 348 550 C 352 570, 338 576, 316 568" stroke="#B35E4E" stroke-width="7.7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 348 550 C 352 570, 338 576, 316 568" stroke="#FDE3DB" stroke-width="4.4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 232 576 C 226 592, 234 608, 254 610" stroke="#421A13" stroke-width="21.6" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 232 576 C 226 592, 234 608, 254 610" stroke="#7C3D31" stroke-width="18.6" stroke-linecap="round"/><path d="M 232 576 C 226 592, 234 608, 254 610" stroke="#EEA99D" stroke-width="16.8" stroke-linecap="round"/><path d="M 232 576 C 226 592, 234 608, 254 610" stroke="#BC6C5E" stroke-width="7.4" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 232 576 C 226 592, 234 608, 254 610" stroke="#FDE3DB" stroke-width="4.2" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 342 580 C 348 598, 336 612, 312 610" stroke="#421A13" stroke-width="21.6" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 342 580 C 348 598, 336 612, 312 610" stroke="#7C3D31" stroke-width="18.6" stroke-linecap="round"/><path d="M 342 580 C 348 598, 336 612, 312 610" stroke="#EEA99D" stroke-width="16.8" stroke-linecap="round"/><path d="M 342 580 C 348 598, 336 612, 312 610" stroke="#BC6C5E" stroke-width="7.4" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 342 580 C 348 598, 336 612, 312 610" stroke="#FDE3DB" stroke-width="4.2" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 258 518 C 280 524, 300 524, 320 518" stroke="#421A13" stroke-width="22.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 258 518 C 280 524, 300 524, 320 518" stroke="#7C3D31" stroke-width="19.8" stroke-linecap="round"/><path d="M 258 518 C 280 524, 300 524, 320 518" stroke="#E89888" stroke-width="18" stroke-linecap="round"/><path d="M 258 518 C 280 524, 300 524, 320 518" stroke="#B35E4E" stroke-width="7.9" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 258 518 C 280 524, 300 524, 320 518" stroke="#FDE3DB" stroke-width="4.5" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 244 536 C 266 530, 288 532, 306 542" stroke="#421A13" stroke-width="22.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 244 536 C 266 530, 288 532, 306 542" stroke="#7C3D31" stroke-width="19.8" stroke-linecap="round"/><path d="M 244 536 C 266 530, 288 532, 306 542" stroke="#E89888" stroke-width="18" stroke-linecap="round"/><path d="M 244 536 C 266 530, 288 532, 306 542" stroke="#B35E4E" stroke-width="7.9" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 244 536 C 266 530, 288 532, 306 542" stroke="#FDE3DB" stroke-width="4.5" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 308 542 C 326 532, 344 536, 344 550" stroke="#421A13" stroke-width="22.4" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 308 542 C 326 532, 344 536, 344 550" stroke="#7C3D31" stroke-width="19.4" stroke-linecap="round"/><path d="M 308 542 C 326 532, 344 536, 344 550" stroke="#E89888" stroke-width="17.6" stroke-linecap="round"/><path d="M 308 542 C 326 532, 344 536, 344 550" stroke="#B35E4E" stroke-width="7.7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 308 542 C 326 532, 344 536, 344 550" stroke="#FDE3DB" stroke-width="4.4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 342 552 C 334 564, 312 562, 290 554" stroke="#421A13" stroke-width="22.2" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 342 552 C 334 564, 312 562, 290 554" stroke="#7C3D31" stroke-width="19.2" stroke-linecap="round"/><path d="M 342 552 C 334 564, 312 562, 290 554" stroke="#E89888" stroke-width="17.4" stroke-linecap="round"/><path d="M 342 552 C 334 564, 312 562, 290 554" stroke="#B35E4E" stroke-width="7.7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 342 552 C 334 564, 312 562, 290 554" stroke="#FDE3DB" stroke-width="4.4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 288 554 C 266 546, 244 550, 240 562" stroke="#421A13" stroke-width="22" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 288 554 C 266 546, 244 550, 240 562" stroke="#7C3D31" stroke-width="19" stroke-linecap="round"/><path d="M 288 554 C 266 546, 244 550, 240 562" stroke="#E89888" stroke-width="17.2" stroke-linecap="round"/><path d="M 288 554 C 266 546, 244 550, 240 562" stroke="#B35E4E" stroke-width="7.6" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 288 554 C 266 546, 244 550, 240 562" stroke="#FDE3DB" stroke-width="4.3" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 240 564 C 242 578, 264 580, 286 572" stroke="#421A13" stroke-width="21.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 240 564 C 242 578, 264 580, 286 572" stroke="#7C3D31" stroke-width="18.8" stroke-linecap="round"/><path d="M 240 564 C 242 578, 264 580, 286 572" stroke="#EEA99D" stroke-width="17" stroke-linecap="round"/><path d="M 240 564 C 242 578, 264 580, 286 572" stroke="#BC6C5E" stroke-width="7.5" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 240 564 C 242 578, 264 580, 286 572" stroke="#FDE3DB" stroke-width="4.3" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 288 572 C 310 564, 332 568, 336 580" stroke="#421A13" stroke-width="21.6" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 288 572 C 310 564, 332 568, 336 580" stroke="#7C3D31" stroke-width="18.6" stroke-linecap="round"/><path d="M 288 572 C 310 564, 332 568, 336 580" stroke="#EEA99D" stroke-width="16.8" stroke-linecap="round"/><path d="M 288 572 C 310 564, 332 568, 336 580" stroke="#BC6C5E" stroke-width="7.4" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 288 572 C 310 564, 332 568, 336 580" stroke="#FDE3DB" stroke-width="4.2" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 334 582 C 328 594, 306 594, 284 586" stroke="#421A13" stroke-width="21.4" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 334 582 C 328 594, 306 594, 284 586" stroke="#7C3D31" stroke-width="18.4" stroke-linecap="round"/><path d="M 334 582 C 328 594, 306 594, 284 586" stroke="#EEA99D" stroke-width="16.6" stroke-linecap="round"/><path d="M 334 582 C 328 594, 306 594, 284 586" stroke="#BC6C5E" stroke-width="7.3" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 334 582 C 328 594, 306 594, 284 586" stroke="#FDE3DB" stroke-width="4.2" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 282 586 C 260 578, 238 584, 236 596" stroke="#421A13" stroke-width="21.2" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 282 586 C 260 578, 238 584, 236 596" stroke="#7C3D31" stroke-width="18.2" stroke-linecap="round"/><path d="M 282 586 C 260 578, 238 584, 236 596" stroke="#EEA99D" stroke-width="16.4" stroke-linecap="round"/><path d="M 282 586 C 260 578, 238 584, 236 596" stroke="#BC6C5E" stroke-width="7.2" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 282 586 C 260 578, 238 584, 236 596" stroke="#FDE3DB" stroke-width="4.1" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 238 598 C 244 610, 266 610, 288 602" stroke="#421A13" stroke-width="21" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 238 598 C 244 610, 266 610, 288 602" stroke="#7C3D31" stroke-width="18" stroke-linecap="round"/><path d="M 238 598 C 244 610, 266 610, 288 602" stroke="#EEA99D" stroke-width="16.2" stroke-linecap="round"/><path d="M 238 598 C 244 610, 266 610, 288 602" stroke="#BC6C5E" stroke-width="7.1" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 238 598 C 244 610, 266 610, 288 602" stroke="#FDE3DB" stroke-width="4.1" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 290 602 C 312 594, 332 598, 328 610" stroke="#421A13" stroke-width="20.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 290 602 C 312 594, 332 598, 328 610" stroke="#7C3D31" stroke-width="17.8" stroke-linecap="round"/><path d="M 290 602 C 312 594, 332 598, 328 610" stroke="#EEA99D" stroke-width="16" stroke-linecap="round"/><path d="M 290 602 C 312 594, 332 598, 328 610" stroke="#BC6C5E" stroke-width="7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 290 602 C 312 594, 332 598, 328 610" stroke="#FDE3DB" stroke-width="4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 256 542 C 280 538, 304 542, 320 552" stroke="#421A13" stroke-width="22.6" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 256 542 C 280 538, 304 542, 320 552" stroke="#7C3D31" stroke-width="19.6" stroke-linecap="round"/><path d="M 256 542 C 280 538, 304 542, 320 552" stroke="#E89888" stroke-width="17.8" stroke-linecap="round"/><path d="M 256 542 C 280 538, 304 542, 320 552" stroke="#B35E4E" stroke-width="7.8" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 256 542 C 280 538, 304 542, 320 552" stroke="#FDE3DB" stroke-width="4.5" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 320 554 C 326 564, 306 570, 282 562" stroke="#421A13" stroke-width="22.2" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 320 554 C 326 564, 306 570, 282 562" stroke="#7C3D31" stroke-width="19.2" stroke-linecap="round"/><path d="M 320 554 C 326 564, 306 570, 282 562" stroke="#E89888" stroke-width="17.4" stroke-linecap="round"/><path d="M 320 554 C 326 564, 306 570, 282 562" stroke="#B35E4E" stroke-width="7.7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 320 554 C 326 564, 306 570, 282 562" stroke="#FDE3DB" stroke-width="4.4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 280 562 C 256 556, 244 564, 248 576" stroke="#421A13" stroke-width="21.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 280 562 C 256 556, 244 564, 248 576" stroke="#7C3D31" stroke-width="18.8" stroke-linecap="round"/><path d="M 280 562 C 256 556, 244 564, 248 576" stroke="#EEA99D" stroke-width="17" stroke-linecap="round"/><path d="M 280 562 C 256 556, 244 564, 248 576" stroke="#BC6C5E" stroke-width="7.5" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 280 562 C 256 556, 244 564, 248 576" stroke="#FDE3DB" stroke-width="4.3" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 250 578 C 264 588, 290 586, 312 578" stroke="#421A13" stroke-width="21.6" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 250 578 C 264 588, 290 586, 312 578" stroke="#7C3D31" stroke-width="18.6" stroke-linecap="round"/><path d="M 250 578 C 264 588, 290 586, 312 578" stroke="#EEA99D" stroke-width="16.8" stroke-linecap="round"/><path d="M 250 578 C 264 588, 290 586, 312 578" stroke="#BC6C5E" stroke-width="7.4" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 250 578 C 264 588, 290 586, 312 578" stroke="#FDE3DB" stroke-width="4.2" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 312 580 C 326 588, 314 600, 292 598" stroke="#421A13" stroke-width="21.2" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 312 580 C 326 588, 314 600, 292 598" stroke="#7C3D31" stroke-width="18.2" stroke-linecap="round"/><path d="M 312 580 C 326 588, 314 600, 292 598" stroke="#EEA99D" stroke-width="16.4" stroke-linecap="round"/><path d="M 312 580 C 326 588, 314 600, 292 598" stroke="#BC6C5E" stroke-width="7.2" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 312 580 C 326 588, 314 600, 292 598" stroke="#FDE3DB" stroke-width="4.1" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 290 598 C 270 594, 252 600, 254 610" stroke="#421A13" stroke-width="21" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 290 598 C 270 594, 252 600, 254 610" stroke="#7C3D31" stroke-width="18" stroke-linecap="round"/><path d="M 290 598 C 270 594, 252 600, 254 610" stroke="#EEA99D" stroke-width="16.2" stroke-linecap="round"/><path d="M 290 598 C 270 594, 252 600, 254 610" stroke="#BC6C5E" stroke-width="7.1" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 290 598 C 270 594, 252 600, 254 610" stroke="#FDE3DB" stroke-width="4.1" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 258 606 C 276 616, 302 616, 316 606" stroke="#421A13" stroke-width="20.8" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 258 606 C 276 616, 302 616, 316 606" stroke="#7C3D31" stroke-width="17.8" stroke-linecap="round"/><path d="M 258 606 C 276 616, 302 616, 316 606" stroke="#EEA99D" stroke-width="16" stroke-linecap="round"/><path d="M 258 606 C 276 616, 302 616, 316 606" stroke="#BC6C5E" stroke-width="7" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 258 606 C 276 616, 302 616, 316 606" stroke="#FDE3DB" stroke-width="4" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g><g><path d="M 252 602 C 240 600, 230 597, 220 595" stroke="#421A13" stroke-width="20.4" stroke-linecap="round" opacity="0.26" transform="translate(1.5, 2.6)"/><path d="M 252 602 C 240 600, 230 597, 220 595" stroke="#7C3D31" stroke-width="17.4" stroke-linecap="round"/><path d="M 252 602 C 240 600, 230 597, 220 595" stroke="#EEA99D" stroke-width="15.6" stroke-linecap="round"/><path d="M 252 602 C 240 600, 230 597, 220 595" stroke="#BC6C5E" stroke-width="6.9" stroke-linecap="round" opacity="0.38" transform="translate(1.8, 2.5)"/><path d="M 252 602 C 240 600, 230 597, 220 595" stroke="#FDE3DB" stroke-width="3.9" stroke-linecap="round" opacity="0.56" transform="translate(-1.7, -2.4)"/></g></g>
+          <!-- Soft cast shadow from transverse colon -->
+          <path d="M 228 516 C 262 530, 318 528, 352 512 L 352 526 C 318 540, 262 542, 228 530 Z" fill="#471C14" opacity="0.32" filter="url(#blur-3)"/>
+          <!-- Vermiform appendix (viewer's lower left, hanging off posteromedial cecum) -->
+          <g id="sub-appendix">
+            <path d="M 216 616 C 215 628, 221 636, 228 644 C 231 647, 228 652, 224 650" stroke="transparent" stroke-width="22" stroke-linecap="round"/>
+            <path d="M 218 614 C 224 619, 228 628, 226 639 C 221 634, 217 626, 216 616 Z" fill="#F3D8BE" stroke="#B58D6E" stroke-width="0.6" opacity="0.56"/>
+            <path d="M 216 616 C 215 628, 221 636, 228 644 C 231 647, 228 652, 224 650" stroke="#7F4034" stroke-width="8.6" stroke-linecap="round"/>
+            <path d="M 216 616 C 215 628, 221 636, 228 644 C 231 647, 228 652, 224 650" stroke="#E69D8D" stroke-width="6.4" stroke-linecap="round"/>
+            <path d="M 215 618 C 214 628, 220 635, 226 642" stroke="#FCE0D7" stroke-width="1.7" stroke-linecap="round" opacity="0.62" transform="translate(-0.8, -0.6)"/>
+          </g>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 9. COLON & RECTUM (haustrated colon + smooth rectum)              -->
+        <!-- ================================================================= -->
+        <g id="organ-colon" class="organ-layer" data-organ="colon" role="button" tabindex="0" aria-label="Colon and rectum" filter="url(#organ-shadow)">
+          <title>Colon and rectum</title>
+          <g id="colon-epiploic" aria-hidden="true"><path d="M 0 0 C 2.6 -0.8, 4.2 1.8, 3.4 4.6 C 2.7 6.8, -0.5 7, -1.6 4.8 C -2.6 2.6, -1.8 0.5, 0 0 Z" transform="translate(261.1 522.5) rotate(90)" fill="url(#epiploic-grad)" stroke="#9C7329" stroke-width="0.55" opacity="0.84"/><path d="M 0 0 C 2.6 -0.8, 4.2 1.8, 3.4 4.6 C 2.7 6.8, -0.5 7, -1.6 4.8 C -2.6 2.6, -1.8 0.5, 0 0 Z" transform="translate(322.2 519.6) rotate(70.1)" fill="url(#epiploic-grad)" stroke="#9C7329" stroke-width="0.55" opacity="0.84"/><path d="M 0 0 C 2.6 -0.8, 4.2 1.8, 3.4 4.6 C 2.7 6.8, -0.5 7, -1.6 4.8 C -2.6 2.6, -1.8 0.5, 0 0 Z" transform="translate(362.6 496.1) rotate(56.8)" fill="url(#epiploic-grad)" stroke="#9C7329" stroke-width="0.55" opacity="0.84"/><path d="M 0 0 C 2.6 -0.8, 4.2 1.8, 3.4 4.6 C 2.7 6.8, -0.5 7, -1.6 4.8 C -2.6 2.6, -1.8 0.5, 0 0 Z" transform="translate(384.1 552.9) rotate(16.8)" fill="url(#epiploic-grad)" stroke="#9C7329" stroke-width="0.55" opacity="0.84"/><path d="M 0 0 C 2.6 -0.8, 4.2 1.8, 3.4 4.6 C 2.7 6.8, -0.5 7, -1.6 4.8 C -2.6 2.6, -1.8 0.5, 0 0 Z" transform="translate(374.7 610.5) rotate(56.8)" fill="url(#epiploic-grad)" stroke="#9C7329" stroke-width="0.55" opacity="0.84"/><path d="M 0 0 C 2.6 -0.8, 4.2 1.8, 3.4 4.6 C 2.7 6.8, -0.5 7, -1.6 4.8 C -2.6 2.6, -1.8 0.5, 0 0 Z" transform="translate(315.6 637.9) rotate(89.4)" fill="url(#epiploic-grad)" stroke="#9C7329" stroke-width="0.55" opacity="0.84"/></g>
+          <g id="colon-outline" aria-hidden="true"><path d="M 214 592 C 212 560, 212 524, 214 496 C 216 486, 230 490, 252 500 C 276 510, 306 510, 330 496 C 350 485, 364 470, 366 484 C 368 520, 368 562, 364 592 C 359 616, 336 622, 314 622 C 298 622, 292 622, 290 624" stroke="#6E351D" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="214" cy="604" rx="18.8" ry="21.6" transform="rotate(-4 214 604)" fill="#6E351D"/><ellipse cx="207" cy="592.4" rx="10.4" ry="12" transform="rotate(-93.3 207 592.4)" fill="#6E351D"/><ellipse cx="221" cy="591.6" rx="10.4" ry="12" transform="rotate(-93.3 221 591.6)" fill="#6E351D"/><ellipse cx="206.3" cy="579.6" rx="11.1" ry="12.8" transform="rotate(-92.7 206.3 579.6)" fill="#6E351D"/><ellipse cx="220.3" cy="578.9" rx="11.1" ry="12.8" transform="rotate(-92.7 220.3 578.9)" fill="#6E351D"/><ellipse cx="205.9" cy="566.7" rx="10.1" ry="11.6" transform="rotate(-91.9 205.9 566.7)" fill="#6E351D"/><ellipse cx="219.8" cy="566.2" rx="10.1" ry="11.6" transform="rotate(-91.9 219.8 566.2)" fill="#6E351D"/><ellipse cx="205.7" cy="553.8" rx="9.7" ry="11" transform="rotate(-90.8 205.7 553.8)" fill="#6E351D"/><ellipse cx="219.4" cy="553.6" rx="9.7" ry="11" transform="rotate(-90.8 219.4 553.6)" fill="#6E351D"/><ellipse cx="205.7" cy="540.9" rx="10.8" ry="12.2" transform="rotate(-90 205.7 540.9)" fill="#6E351D"/><ellipse cx="219.3" cy="540.9" rx="10.8" ry="12.2" transform="rotate(-90 219.3 540.9)" fill="#6E351D"/><ellipse cx="205.9" cy="528" rx="10.9" ry="12.2" transform="rotate(-89.2 205.9 528)" fill="#6E351D"/><ellipse cx="219.4" cy="528.2" rx="10.9" ry="12.2" transform="rotate(-89.2 219.4 528.2)" fill="#6E351D"/><ellipse cx="206.3" cy="515.1" rx="9.8" ry="10.8" transform="rotate(-88 206.3 515.1)" fill="#6E351D"/><ellipse cx="219.7" cy="515.6" rx="9.8" ry="10.8" transform="rotate(-88 219.7 515.6)" fill="#6E351D"/><ellipse cx="207" cy="502.2" rx="10" ry="11" transform="rotate(-86.7 207 502.2)" fill="#6E351D"/><ellipse cx="220.2" cy="503" rx="10" ry="11" transform="rotate(-86.7 220.2 503)" fill="#6E351D"/><ellipse cx="214.3" cy="485.4" rx="11.1" ry="12" transform="rotate(-28.5 214.3 485.4)" fill="#6E351D"/><ellipse cx="220.6" cy="496.9" rx="11.1" ry="12" transform="rotate(-28.5 220.6 496.9)" fill="#6E351D"/><ellipse cx="231.5" cy="485.2" rx="10.5" ry="11.3" transform="rotate(13.5 231.5 485.2)" fill="#6E351D"/><ellipse cx="228.5" cy="497.8" rx="10.5" ry="11.3" transform="rotate(13.5 228.5 497.8)" fill="#6E351D"/><ellipse cx="244.4" cy="489.7" rx="9.6" ry="10.3" transform="rotate(21.5 244.4 489.7)" fill="#6E351D"/><ellipse cx="239.7" cy="501.6" rx="9.6" ry="10.3" transform="rotate(21.5 239.7 501.6)" fill="#6E351D"/><ellipse cx="256.2" cy="494.8" rx="10.5" ry="11.1" transform="rotate(22.3 256.2 494.8)" fill="#6E351D"/><ellipse cx="251.4" cy="506.6" rx="10.5" ry="11.1" transform="rotate(22.3 251.4 506.6)" fill="#6E351D"/><ellipse cx="267.6" cy="498.4" rx="11" ry="11.7" transform="rotate(15 267.6 498.4)" fill="#6E351D"/><ellipse cx="264.3" cy="510.6" rx="11" ry="11.7" transform="rotate(15 264.3 510.6)" fill="#6E351D"/><ellipse cx="279.4" cy="500.4" rx="10" ry="10.5" transform="rotate(7.4 279.4 500.4)" fill="#6E351D"/><ellipse cx="277.7" cy="512.9" rx="10" ry="10.5" transform="rotate(7.4 277.7 512.9)" fill="#6E351D"/><ellipse cx="291.1" cy="500.7" rx="9.8" ry="10.2" transform="rotate(-2.1 291.1 500.7)" fill="#6E351D"/><ellipse cx="291.6" cy="513.2" rx="9.8" ry="10.2" transform="rotate(-2.1 291.6 513.2)" fill="#6E351D"/><ellipse cx="302.9" cy="499.4" rx="10.9" ry="11.3" transform="rotate(-10.2 302.9 499.4)" fill="#6E351D"/><ellipse cx="305.1" cy="511.7" rx="10.9" ry="11.3" transform="rotate(-10.2 305.1 511.7)" fill="#6E351D"/><ellipse cx="314.4" cy="496.4" rx="10.8" ry="11.2" transform="rotate(-18.7 314.4 496.4)" fill="#6E351D"/><ellipse cx="318.3" cy="508.1" rx="10.8" ry="11.2" transform="rotate(-18.7 318.3 508.1)" fill="#6E351D"/><ellipse cx="325.2" cy="491.6" rx="9.7" ry="10" transform="rotate(-27.3 325.2 491.6)" fill="#6E351D"/><ellipse cx="330.8" cy="502.6" rx="9.7" ry="10" transform="rotate(-27.3 330.8 502.6)" fill="#6E351D"/><ellipse cx="335.7" cy="485.4" rx="10.2" ry="10.4" transform="rotate(-32.3 335.7 485.4)" fill="#6E351D"/><ellipse cx="342.3" cy="495.8" rx="10.2" ry="10.4" transform="rotate(-32.3 342.3 495.8)" fill="#6E351D"/><ellipse cx="346.4" cy="478.5" rx="11.1" ry="11.3" transform="rotate(-32.8 346.4 478.5)" fill="#6E351D"/><ellipse cx="353" cy="488.7" rx="11.1" ry="11.3" transform="rotate(-32.8 353 488.7)" fill="#6E351D"/><ellipse cx="360.8" cy="472.4" rx="10.3" ry="10.4" transform="rotate(-4.3 360.8 472.4)" fill="#6E351D"/><ellipse cx="361.7" cy="484.3" rx="10.3" ry="10.4" transform="rotate(-4.3 361.7 484.3)" fill="#6E351D"/><ellipse cx="372.2" cy="488.2" rx="9.6" ry="9.6" transform="rotate(86.4 372.2 488.2)" fill="#6E351D"/><ellipse cx="360.3" cy="488.9" rx="9.6" ry="9.6" transform="rotate(86.4 360.3 488.9)" fill="#6E351D"/><ellipse cx="372.7" cy="501.1" rx="10.6" ry="10.5" transform="rotate(88 372.7 501.1)" fill="#6E351D"/><ellipse cx="360.9" cy="501.5" rx="10.6" ry="10.5" transform="rotate(88 360.9 501.5)" fill="#6E351D"/><ellipse cx="373" cy="514" rx="11" ry="10.8" transform="rotate(88.8 373 514)" fill="#6E351D"/><ellipse cx="361.3" cy="514.2" rx="11" ry="10.8" transform="rotate(88.8 361.3 514.2)" fill="#6E351D"/><ellipse cx="373.1" cy="526.8" rx="9.9" ry="9.7" transform="rotate(89.4 373.1 526.8)" fill="#6E351D"/><ellipse cx="361.5" cy="526.9" rx="9.9" ry="9.7" transform="rotate(89.4 361.5 526.9)" fill="#6E351D"/><ellipse cx="373" cy="539.7" rx="9.9" ry="9.6" transform="rotate(90.4 373 539.7)" fill="#6E351D"/><ellipse cx="361.5" cy="539.6" rx="9.9" ry="9.6" transform="rotate(90.4 361.5 539.6)" fill="#6E351D"/><ellipse cx="372.7" cy="552.6" rx="11" ry="10.6" transform="rotate(91.5 372.7 552.6)" fill="#6E351D"/><ellipse cx="361.2" cy="552.3" rx="11" ry="10.6" transform="rotate(91.5 361.2 552.3)" fill="#6E351D"/><ellipse cx="372.1" cy="565.5" rx="10.6" ry="10.2" transform="rotate(92.8 372.1 565.5)" fill="#6E351D"/><ellipse cx="360.7" cy="564.9" rx="10.6" ry="10.2" transform="rotate(92.8 360.7 564.9)" fill="#6E351D"/><ellipse cx="371.2" cy="578.4" rx="9.6" ry="9.2" transform="rotate(94.9 371.2 578.4)" fill="#6E351D"/><ellipse cx="359.9" cy="577.5" rx="9.6" ry="9.2" transform="rotate(94.9 359.9 577.5)" fill="#6E351D"/><ellipse cx="369.7" cy="591.4" rx="10.3" ry="9.8" transform="rotate(97.9 369.7 591.4)" fill="#6E351D"/><ellipse cx="358.6" cy="589.9" rx="10.3" ry="9.8" transform="rotate(97.9 358.6 589.9)" fill="#6E351D"/><ellipse cx="364.9" cy="605.3" rx="11.1" ry="10.4" transform="rotate(118.2 364.9 605.3)" fill="#6E351D"/><ellipse cx="355.1" cy="600" rx="11.1" ry="10.4" transform="rotate(118.2 355.1 600)" fill="#6E351D"/><ellipse cx="355.2" cy="616.3" rx="10.2" ry="9.5" transform="rotate(139.4 355.2 616.3)" fill="#6E351D"/><ellipse cx="348" cy="608" rx="10.2" ry="9.5" transform="rotate(139.4 348 608)" fill="#6E351D"/><ellipse cx="342.3" cy="623.2" rx="9.7" ry="8.9" transform="rotate(159.5 342.3 623.2)" fill="#6E351D"/><ellipse cx="338.5" cy="613" rx="9.7" ry="8.9" transform="rotate(159.5 338.5 613)" fill="#6E351D"/><ellipse cx="328.8" cy="626.3" rx="10.7" ry="9.8" transform="rotate(170.9 328.8 626.3)" fill="#6E351D"/><ellipse cx="327.1" cy="615.8" rx="10.7" ry="9.8" transform="rotate(170.9 327.1 615.8)" fill="#6E351D"/><ellipse cx="315.4" cy="627.3" rx="10.9" ry="9.8" transform="rotate(178.4 315.4 627.3)" fill="#6E351D"/><ellipse cx="315.1" cy="616.7" rx="10.9" ry="9.8" transform="rotate(178.4 315.1 616.7)" fill="#6E351D"/><ellipse cx="302.5" cy="627.2" rx="9.8" ry="8.7" transform="rotate(179.2 302.5 627.2)" fill="#6E351D"/><ellipse cx="302.4" cy="616.9" rx="9.8" ry="8.7" transform="rotate(179.2 302.4 616.9)" fill="#6E351D"/><ellipse cx="292.9" cy="628" rx="10" ry="8.5" transform="rotate(144.4 292.9 628)" fill="#6E351D"/><ellipse cx="287.1" cy="620" rx="10" ry="8.5" transform="rotate(144.4 287.1 620)" fill="#6E351D"/></g>
+          <g id="colon-body" aria-hidden="true"><ellipse cx="214" cy="604" rx="17.6" ry="20.4" transform="rotate(-4 214 604)" fill="url(#cecum-grad)"/><ellipse cx="208" cy="596" rx="5.5" ry="9" transform="rotate(-16 208 596)" fill="#FCE2CF" opacity="0.38"/><path d="M 214 592 C 212 560, 212 524, 214 496 C 216 486, 230 490, 252 500 C 276 510, 306 510, 330 496 C 350 485, 364 470, 366 484 C 368 520, 368 562, 364 592 C 359 616, 336 622, 314 622 C 298 622, 292 622, 290 624" stroke="#C87A55" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(207 592.4) rotate(-93.3)"><ellipse cx="0" cy="0" rx="9.2" ry="10.9" fill="url(#haustrum-grad)"/><path d="M 3.9 -8.5 Q 9 0 3.9 8.5" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.6" rx="3.1" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(221 591.6) rotate(-93.3)"><ellipse cx="0" cy="0" rx="9.2" ry="10.9" fill="url(#haustrum-grad)"/><path d="M 3.9 -8.5 Q 9 0 3.9 8.5" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.6" rx="3.1" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(206.3 579.6) rotate(-92.7)"><ellipse cx="0" cy="0" rx="9.9" ry="11.6" fill="url(#haustrum-grad)"/><path d="M 4.2 -9 Q 9.7 0 4.2 9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.8" rx="3.4" ry="3.2" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(220.3 578.9) rotate(-92.7)"><ellipse cx="0" cy="0" rx="9.9" ry="11.6" fill="url(#haustrum-grad)"/><path d="M 4.2 -9 Q 9.7 0 4.2 9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.8" rx="3.4" ry="3.2" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(205.9 566.7) rotate(-91.9)"><ellipse cx="0" cy="0" rx="9" ry="10.4" fill="url(#haustrum-grad)"/><path d="M 3.8 -8.1 Q 8.8 0 3.8 8.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.5" rx="3.1" ry="2.9" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(219.8 566.2) rotate(-91.9)"><ellipse cx="0" cy="0" rx="9" ry="10.4" fill="url(#haustrum-grad)"/><path d="M 3.8 -8.1 Q 8.8 0 3.8 8.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.5" rx="3.1" ry="2.9" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(205.7 553.8) rotate(-90.8)"><ellipse cx="0" cy="0" rx="8.5" ry="9.9" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.7 Q 8.3 0 3.6 7.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.4" rx="2.9" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(219.4 553.6) rotate(-90.8)"><ellipse cx="0" cy="0" rx="8.5" ry="9.9" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.7 Q 8.3 0 3.6 7.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.4" rx="2.9" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(205.7 540.9) rotate(-90)"><ellipse cx="0" cy="0" rx="9.6" ry="11" fill="url(#haustrum-grad)"/><path d="M 4 -8.6 Q 9.4 0 4 8.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.6" rx="3.3" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(219.3 540.9) rotate(-90)"><ellipse cx="0" cy="0" rx="9.6" ry="11" fill="url(#haustrum-grad)"/><path d="M 4 -8.6 Q 9.4 0 4 8.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.6" rx="3.3" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(205.9 528) rotate(-89.2)"><ellipse cx="0" cy="0" rx="9.7" ry="11" fill="url(#haustrum-grad)"/><path d="M 4.1 -8.6 Q 9.5 0 4.1 8.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.6" rx="3.3" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(219.4 528.2) rotate(-89.2)"><ellipse cx="0" cy="0" rx="9.7" ry="11" fill="url(#haustrum-grad)"/><path d="M 4.1 -8.6 Q 9.5 0 4.1 8.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.6" rx="3.3" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(206.3 515.1) rotate(-88)"><ellipse cx="0" cy="0" rx="8.6" ry="9.7" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.6 Q 8.4 0 3.6 7.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.3" rx="2.9" ry="2.7" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(219.7 515.6) rotate(-88)"><ellipse cx="0" cy="0" rx="8.6" ry="9.7" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.6 Q 8.4 0 3.6 7.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.3" rx="2.9" ry="2.7" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(207 502.2) rotate(-86.7)"><ellipse cx="0" cy="0" rx="8.9" ry="9.9" fill="url(#haustrum-grad)"/><path d="M 3.7 -7.7 Q 8.7 0 3.7 7.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.4" rx="3" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(220.2 503) rotate(-86.7)"><ellipse cx="0" cy="0" rx="8.9" ry="9.9" fill="url(#haustrum-grad)"/><path d="M 3.7 -7.7 Q 8.7 0 3.7 7.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.4" rx="3" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(214.3 485.4) rotate(-28.5)"><ellipse cx="0" cy="0" rx="9.9" ry="10.9" fill="url(#haustrum-grad)"/><path d="M 4.2 -8.5 Q 9.7 0 4.2 8.5" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.6" rx="3.4" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(220.6 496.9) rotate(-28.5)"><ellipse cx="0" cy="0" rx="9.9" ry="10.9" fill="url(#haustrum-grad)"/><path d="M 4.2 -8.5 Q 9.7 0 4.2 8.5" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.6" rx="3.4" ry="3.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(231.5 485.2) rotate(13.5)"><ellipse cx="0" cy="0" rx="9.3" ry="10.1" fill="url(#haustrum-grad)"/><path d="M 3.9 -7.9 Q 9.1 0 3.9 7.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.4" rx="3.2" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(228.5 497.8) rotate(13.5)"><ellipse cx="0" cy="0" rx="9.3" ry="10.1" fill="url(#haustrum-grad)"/><path d="M 3.9 -7.9 Q 9.1 0 3.9 7.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.4" rx="3.2" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(244.4 489.7) rotate(21.5)"><ellipse cx="0" cy="0" rx="8.5" ry="9.1" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.1 Q 8.3 0 3.6 7.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.2" rx="2.9" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(239.7 501.6) rotate(21.5)"><ellipse cx="0" cy="0" rx="8.5" ry="9.1" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.1 Q 8.3 0 3.6 7.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.2" rx="2.9" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(256.2 494.8) rotate(22.3)"><ellipse cx="0" cy="0" rx="9.3" ry="10" fill="url(#haustrum-grad)"/><path d="M 3.9 -7.8 Q 9.1 0 3.9 7.8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.4" rx="3.2" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(251.4 506.6) rotate(22.3)"><ellipse cx="0" cy="0" rx="9.3" ry="10" fill="url(#haustrum-grad)"/><path d="M 3.9 -7.8 Q 9.1 0 3.9 7.8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.4" rx="3.2" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(267.6 498.4) rotate(15)"><ellipse cx="0" cy="0" rx="9.9" ry="10.5" fill="url(#haustrum-grad)"/><path d="M 4.2 -8.2 Q 9.7 0 4.2 8.2" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.5" rx="3.4" ry="2.9" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(264.3 510.6) rotate(15)"><ellipse cx="0" cy="0" rx="9.9" ry="10.5" fill="url(#haustrum-grad)"/><path d="M 4.2 -8.2 Q 9.7 0 4.2 8.2" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.5" rx="3.4" ry="2.9" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(279.4 500.4) rotate(7.4)"><ellipse cx="0" cy="0" rx="8.9" ry="9.4" fill="url(#haustrum-grad)"/><path d="M 3.7 -7.3 Q 8.7 0 3.7 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.3" rx="3" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(277.7 512.9) rotate(7.4)"><ellipse cx="0" cy="0" rx="8.9" ry="9.4" fill="url(#haustrum-grad)"/><path d="M 3.7 -7.3 Q 8.7 0 3.7 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.3" rx="3" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(291.1 500.7) rotate(-2.1)"><ellipse cx="0" cy="0" rx="8.6" ry="9.1" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.1 Q 8.4 0 3.6 7.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.2" rx="2.9" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(291.6 513.2) rotate(-2.1)"><ellipse cx="0" cy="0" rx="8.6" ry="9.1" fill="url(#haustrum-grad)"/><path d="M 3.6 -7.1 Q 8.4 0 3.6 7.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.2" rx="2.9" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(302.9 499.4) rotate(-10.2)"><ellipse cx="0" cy="0" rx="9.7" ry="10.2" fill="url(#haustrum-grad)"/><path d="M 4.1 -8 Q 9.5 0 4.1 8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.4" rx="3.3" ry="2.9" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(305.1 511.7) rotate(-10.2)"><ellipse cx="0" cy="0" rx="9.7" ry="10.2" fill="url(#haustrum-grad)"/><path d="M 4.1 -8 Q 9.5 0 4.1 8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.4" rx="3.3" ry="2.9" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(314.4 496.4) rotate(-18.7)"><ellipse cx="0" cy="0" rx="9.6" ry="10" fill="url(#haustrum-grad)"/><path d="M 4 -7.8 Q 9.4 0 4 7.8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.4" rx="3.3" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(318.3 508.1) rotate(-18.7)"><ellipse cx="0" cy="0" rx="9.6" ry="10" fill="url(#haustrum-grad)"/><path d="M 4 -7.8 Q 9.4 0 4 7.8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.4" rx="3.3" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(325.2 491.6) rotate(-27.3)"><ellipse cx="0" cy="0" rx="8.5" ry="8.8" fill="url(#haustrum-grad)"/><path d="M 3.6 -6.9 Q 8.3 0 3.6 6.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.1" rx="2.9" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(330.8 502.6) rotate(-27.3)"><ellipse cx="0" cy="0" rx="8.5" ry="8.8" fill="url(#haustrum-grad)"/><path d="M 3.6 -6.9 Q 8.3 0 3.6 6.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2.1" rx="2.9" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(335.7 485.4) rotate(-32.3)"><ellipse cx="0" cy="0" rx="9" ry="9.3" fill="url(#haustrum-grad)"/><path d="M 3.8 -7.3 Q 8.8 0 3.8 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.2" rx="3.1" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(342.3 495.8) rotate(-32.3)"><ellipse cx="0" cy="0" rx="9" ry="9.3" fill="url(#haustrum-grad)"/><path d="M 3.8 -7.3 Q 8.8 0 3.8 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.2" rx="3.1" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(346.4 478.5) rotate(-32.8)"><ellipse cx="0" cy="0" rx="9.9" ry="10.1" fill="url(#haustrum-grad)"/><path d="M 4.2 -7.9 Q 9.7 0 4.2 7.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.4" rx="3.4" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(353 488.7) rotate(-32.8)"><ellipse cx="0" cy="0" rx="9.9" ry="10.1" fill="url(#haustrum-grad)"/><path d="M 4.2 -7.9 Q 9.7 0 4.2 7.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.4" rx="3.4" ry="2.8" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(360.8 472.4) rotate(-4.3)"><ellipse cx="0" cy="0" rx="9.2" ry="9.2" fill="url(#haustrum-grad)"/><path d="M 3.9 -7.2 Q 9 0 3.9 7.2" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.2" rx="3.1" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(361.7 484.3) rotate(-4.3)"><ellipse cx="0" cy="0" rx="9.2" ry="9.2" fill="url(#haustrum-grad)"/><path d="M 3.9 -7.2 Q 9 0 3.9 7.2" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.2" rx="3.1" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(372.2 488.2) rotate(86.4)"><ellipse cx="0" cy="0" rx="8.5" ry="8.4" fill="url(#haustrum-grad)"/><path d="M 3.6 -6.6 Q 8.3 0 3.6 6.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2" rx="2.9" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(360.3 488.9) rotate(86.4)"><ellipse cx="0" cy="0" rx="8.5" ry="8.4" fill="url(#haustrum-grad)"/><path d="M 3.6 -6.6 Q 8.3 0 3.6 6.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2" rx="2.9" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(372.7 501.1) rotate(88)"><ellipse cx="0" cy="0" rx="9.5" ry="9.4" fill="url(#haustrum-grad)"/><path d="M 4 -7.3 Q 9.3 0 4 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.3" rx="3.2" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(360.9 501.5) rotate(88)"><ellipse cx="0" cy="0" rx="9.5" ry="9.4" fill="url(#haustrum-grad)"/><path d="M 4 -7.3 Q 9.3 0 4 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.3" rx="3.2" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(373 514) rotate(88.8)"><ellipse cx="0" cy="0" rx="9.8" ry="9.7" fill="url(#haustrum-grad)"/><path d="M 4.1 -7.6 Q 9.6 0 4.1 7.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.3" rx="3.3" ry="2.7" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(361.3 514.2) rotate(88.8)"><ellipse cx="0" cy="0" rx="9.8" ry="9.7" fill="url(#haustrum-grad)"/><path d="M 4.1 -7.6 Q 9.6 0 4.1 7.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.3" rx="3.3" ry="2.7" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(373.1 526.8) rotate(89.4)"><ellipse cx="0" cy="0" rx="8.7" ry="8.5" fill="url(#haustrum-grad)"/><path d="M 3.7 -6.6 Q 8.5 0 3.7 6.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2" rx="3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(361.5 526.9) rotate(89.4)"><ellipse cx="0" cy="0" rx="8.7" ry="8.5" fill="url(#haustrum-grad)"/><path d="M 3.7 -6.6 Q 8.5 0 3.7 6.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2" rx="3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(373 539.7) rotate(90.4)"><ellipse cx="0" cy="0" rx="8.7" ry="8.5" fill="url(#haustrum-grad)"/><path d="M 3.7 -6.6 Q 8.5 0 3.7 6.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2" rx="3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(361.5 539.6) rotate(90.4)"><ellipse cx="0" cy="0" rx="8.7" ry="8.5" fill="url(#haustrum-grad)"/><path d="M 3.7 -6.6 Q 8.5 0 3.7 6.6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-2" rx="3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(372.7 552.6) rotate(91.5)"><ellipse cx="0" cy="0" rx="9.8" ry="9.5" fill="url(#haustrum-grad)"/><path d="M 4.1 -7.4 Q 9.6 0 4.1 7.4" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.3" rx="3.3" ry="2.7" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(361.2 552.3) rotate(91.5)"><ellipse cx="0" cy="0" rx="9.8" ry="9.5" fill="url(#haustrum-grad)"/><path d="M 4.1 -7.4 Q 9.6 0 4.1 7.4" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.3" rx="3.3" ry="2.7" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(372.1 565.5) rotate(92.8)"><ellipse cx="0" cy="0" rx="9.5" ry="9.1" fill="url(#haustrum-grad)"/><path d="M 4 -7.1 Q 9.3 0 4 7.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.2" rx="3.2" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(360.7 564.9) rotate(92.8)"><ellipse cx="0" cy="0" rx="9.5" ry="9.1" fill="url(#haustrum-grad)"/><path d="M 4 -7.1 Q 9.3 0 4 7.1" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.2" rx="3.2" ry="2.5" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(371.2 578.4) rotate(94.9)"><ellipse cx="0" cy="0" rx="8.5" ry="8.1" fill="url(#haustrum-grad)"/><path d="M 3.6 -6.3 Q 8.3 0 3.6 6.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.9" rx="2.9" ry="2.3" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(359.9 577.5) rotate(94.9)"><ellipse cx="0" cy="0" rx="8.5" ry="8.1" fill="url(#haustrum-grad)"/><path d="M 3.6 -6.3 Q 8.3 0 3.6 6.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.9" rx="2.9" ry="2.3" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(369.7 591.4) rotate(97.9)"><ellipse cx="0" cy="0" rx="9.1" ry="8.6" fill="url(#haustrum-grad)"/><path d="M 3.8 -6.7 Q 8.9 0 3.8 6.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.1" rx="3.1" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(358.6 589.9) rotate(97.9)"><ellipse cx="0" cy="0" rx="9.1" ry="8.6" fill="url(#haustrum-grad)"/><path d="M 3.8 -6.7 Q 8.9 0 3.8 6.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2.1" rx="3.1" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(364.9 605.3) rotate(118.2)"><ellipse cx="0" cy="0" rx="9.9" ry="9.3" fill="url(#haustrum-grad)"/><path d="M 4.2 -7.3 Q 9.7 0 4.2 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.2" rx="3.4" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(355.1 600) rotate(118.2)"><ellipse cx="0" cy="0" rx="9.9" ry="9.3" fill="url(#haustrum-grad)"/><path d="M 4.2 -7.3 Q 9.7 0 4.2 7.3" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.2" rx="3.4" ry="2.6" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(355.2 616.3) rotate(139.4)"><ellipse cx="0" cy="0" rx="9" ry="8.3" fill="url(#haustrum-grad)"/><path d="M 3.8 -6.5 Q 8.8 0 3.8 6.5" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2" rx="3.1" ry="2.3" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(348 608) rotate(139.4)"><ellipse cx="0" cy="0" rx="9" ry="8.3" fill="url(#haustrum-grad)"/><path d="M 3.8 -6.5 Q 8.8 0 3.8 6.5" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2" cy="-2" rx="3.1" ry="2.3" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(342.3 623.2) rotate(159.5)"><ellipse cx="0" cy="0" rx="8.5" ry="7.7" fill="url(#haustrum-grad)"/><path d="M 3.6 -6 Q 8.3 0 3.6 6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.8" rx="2.9" ry="2.2" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(338.5 613) rotate(159.5)"><ellipse cx="0" cy="0" rx="8.5" ry="7.7" fill="url(#haustrum-grad)"/><path d="M 3.6 -6 Q 8.3 0 3.6 6" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.8" rx="2.9" ry="2.2" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(328.8 626.3) rotate(170.9)"><ellipse cx="0" cy="0" rx="9.6" ry="8.6" fill="url(#haustrum-grad)"/><path d="M 4 -6.7 Q 9.4 0 4 6.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.1" rx="3.3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(327.1 615.8) rotate(170.9)"><ellipse cx="0" cy="0" rx="9.6" ry="8.6" fill="url(#haustrum-grad)"/><path d="M 4 -6.7 Q 9.4 0 4 6.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.1" cy="-2.1" rx="3.3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(315.4 627.3) rotate(178.4)"><ellipse cx="0" cy="0" rx="9.8" ry="8.7" fill="url(#haustrum-grad)"/><path d="M 4.1 -6.8 Q 9.6 0 4.1 6.8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.1" rx="3.3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(315.1 616.7) rotate(178.4)"><ellipse cx="0" cy="0" rx="9.8" ry="8.7" fill="url(#haustrum-grad)"/><path d="M 4.1 -6.8 Q 9.6 0 4.1 6.8" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-2.2" cy="-2.1" rx="3.3" ry="2.4" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(302.5 627.2) rotate(179.2)"><ellipse cx="0" cy="0" rx="8.6" ry="7.5" fill="url(#haustrum-grad)"/><path d="M 3.6 -5.9 Q 8.4 0 3.6 5.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.8" rx="2.9" ry="2.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(302.4 616.9) rotate(179.2)"><ellipse cx="0" cy="0" rx="8.6" ry="7.5" fill="url(#haustrum-grad)"/><path d="M 3.6 -5.9 Q 8.4 0 3.6 5.9" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.8" rx="2.9" ry="2.1" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(292.9 628) rotate(144.4)"><ellipse cx="0" cy="0" rx="8.8" ry="7.3" fill="url(#haustrum-grad)"/><path d="M 3.7 -5.7 Q 8.6 0 3.7 5.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.8" rx="3" ry="2" fill="#FDE4D2" opacity="0.35"/></g><g transform="translate(287.1 620) rotate(144.4)"><ellipse cx="0" cy="0" rx="8.8" ry="7.3" fill="url(#haustrum-grad)"/><path d="M 3.7 -5.7 Q 8.6 0 3.7 5.7" stroke="#70361D" stroke-width="0.95" stroke-linecap="round" opacity="0.42"/><ellipse cx="-1.9" cy="-1.8" rx="3" ry="2" fill="#FDE4D2" opacity="0.35"/></g></g>
+          <g id="colon-taenia" aria-hidden="true"><path d="M 214 592 C 212 560, 212 524, 214 496 C 216 486, 230 490, 252 500 C 276 510, 306 510, 330 496 C 350 485, 364 470, 366 484 C 368 520, 368 562, 364 592 C 359 616, 336 622, 314 622 C 298 622, 292 622, 290 624" stroke="#7B3E23" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.24"/><path d="M 214 592 C 212 560, 212 524, 214 496 C 216 486, 230 490, 252 500 C 276 510, 306 510, 330 496 C 350 485, 364 470, 366 484 C 368 520, 368 562, 364 592 C 359 616, 336 622, 314 622 C 298 622, 292 622, 290 624" stroke="#F6DEC9" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round" opacity="0.62"/><path d="M 214 592 C 212 560, 212 524, 214 496 C 216 486, 230 490, 252 500 C 276 510, 306 510, 330 496 C 350 485, 364 470, 366 484 C 368 520, 368 562, 364 592 C 359 616, 336 622, 314 622 C 298 622, 292 622, 290 624" stroke="#FFF4EA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.52" transform="translate(-0.5, -0.6)"/></g>
+
+          <!-- Smooth, non-haustrated rectum & anal canal (cleanly inside pelvis above y=678) -->
+          <g id="colon-rectum">
+            <path d="&#10;                M 279 620&#10;                C 276 632, 276 644, 281 654&#10;                C 283 659, 285 664, 286 668&#10;                C 287 670, 293 670, 294 668&#10;                C 295 664, 297 659, 299 654&#10;                C 304 644, 304 632, 301 620 Z&#10;              " fill="url(#rectum-grad)" stroke="#6E351D" stroke-width="1.15" stroke-linejoin="round"/>
+            <path d="M 285 625 C 284 638, 284 650, 288 664 M 295 625 C 296 638, 296 650, 292 664" stroke="#7A3D22" stroke-width="0.9" stroke-linecap="round" opacity="0.28"/>
+            <path d="M 283 627 C 282 636, 282 645, 285 652" stroke="#FBE1CE" stroke-width="2.2" stroke-linecap="round" opacity="0.46" filter="url(#blur-1-5)"/>
+          </g>
+        </g>
+
+        <!-- ================================================================= -->
+        <!-- 10. HERNIA ZONES (subtle clinical teal abdominal-wall overlay)    -->
+        <!-- ================================================================= -->
+        <g id="organ-hernia" class="organ-layer" data-organ="hernia" role="button" tabindex="0" aria-label="Hernia zones: umbilical, incisional, and groin">
+          <title>Hernia zones</title>
+
+          <!-- Umbilical at navel (290, 504) -->
+          <g>
+            <circle cx="290" cy="504" r="18" fill="transparent"/>
+            <circle cx="290" cy="504" r="13" fill="#2A6469" fill-opacity="0.14" stroke="#215155" stroke-width="1.4" stroke-dasharray="3.2 2.4"/>
+            <path d="M 285.5 503 C 287.5 507.5, 292.5 507.5, 294.5 503" stroke="#215155" stroke-width="1.25" stroke-linecap="round"/>
+          </g>
+
+          <!-- Incisional midline infraumbilical scar (290, 558) -->
+          <g>
+            <ellipse cx="290" cy="558" rx="14" ry="20" fill="transparent"/>
+            <ellipse cx="290" cy="558" rx="9.5" ry="16" fill="#2A6469" fill-opacity="0.14" stroke="#215155" stroke-width="1.4" stroke-dasharray="3.2 2.4"/>
+            <line x1="290" y1="548" x2="290" y2="568" stroke="#215155" stroke-width="1.15" stroke-linecap="round"/>
+            <path d="M 287 552 H 293 M 287 558 H 293 M 287 564 H 293" stroke="#215155" stroke-width="0.95" stroke-linecap="round"/>
+          </g>
+
+          <!-- Bilateral groin / inguinal markers aligned along inguinal creases -->
+          <g transform="rotate(32 238 620)">
+            <ellipse cx="238" cy="620" rx="22" ry="13" fill="transparent"/>
+            <ellipse cx="238" cy="620" rx="17" ry="9" fill="#2A6469" fill-opacity="0.14" stroke="#215155" stroke-width="1.4" stroke-dasharray="3.2 2.4"/>
+            <circle cx="238" cy="620" r="2" fill="#215155"/>
+          </g>
+          <g transform="rotate(-32 342 620)">
+            <ellipse cx="342" cy="620" rx="22" ry="13" fill="transparent"/>
+            <ellipse cx="342" cy="620" rx="17" ry="9" fill="#2A6469" fill-opacity="0.14" stroke="#215155" stroke-width="1.4" stroke-dasharray="3.2 2.4"/>
+            <circle cx="342" cy="620" r="2" fill="#215155"/>
+          </g>
+
+          <!-- Crisp tiny pill labels (shown on hover/select) -->
+          <g id="hernia-labels" opacity="0" style="pointer-events: none; transition: opacity 180ms ease;" aria-hidden="true">
+            <g transform="translate(290, 483)">
+              <rect x="-28" y="-8" width="56" height="15" rx="7.5" fill="#1D464A" fill-opacity="0.93"/>
+              <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#F7FBFB" font-size="9" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Umbilical</text>
+            </g>
+            <g transform="translate(290, 584)">
+              <rect x="-28" y="-8" width="56" height="15" rx="7.5" fill="#1D464A" fill-opacity="0.93"/>
+              <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#F7FBFB" font-size="9" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Incisional</text>
+            </g>
+            <g transform="translate(214, 642)">
+              <rect x="-20" y="-8" width="40" height="15" rx="7.5" fill="#1D464A" fill-opacity="0.93"/>
+              <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#F7FBFB" font-size="9" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Groin</text>
+            </g>
+            <g transform="translate(366, 642)">
+              <rect x="-20" y="-8" width="40" height="15" rx="7.5" fill="#1D464A" fill-opacity="0.93"/>
+              <text x="0" y="0" text-anchor="middle" dominant-baseline="central" fill="#F7FBFB" font-size="9" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, sans-serif">Groin</text>
+            </g>
+          </g>
+        </g>
+      </svg>

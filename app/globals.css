@@ -1,0 +1,235 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Surgical palette: sterile white, scrub teal, iodine accent.
+ * Every token below is overridden in `.dark`, so `bg-background`, `text-foreground`
+ * and friends flip with the theme without touching component code.
+ */
+@theme {
+  --color-background: #ffffff;
+  --color-surface: #f2f8f8;
+  --color-foreground: #0c1c21;
+  --color-muted: #f2f8f8;
+  --color-muted-foreground: #4f646b;
+  --color-primary: #0b4f5c;
+  --color-primary-foreground: #ffffff;
+  --color-secondary: #f2f8f8;
+  --color-secondary-foreground: #0c1c21;
+  --color-teal: #0b4f5c;
+  --color-teal-dark: #083c46;
+  --color-teal-light: #17798a;
+  --color-teal-glow: #68cbd9;
+  --color-navy: #293144;
+  --color-accent: #b0500b;
+  --color-accent-hover: #92400e;
+  --color-accent-foreground: #ffffff;
+  /* Amber tint for accents that sit on the deep teal panels */
+  --color-accent-soft: #f6d9a6;
+  --color-destructive: #b42318;
+  --color-danger: #b42318;
+  --color-border: #d8e4e5;
+  --color-input: #8aa0a5;
+  --color-ring: #0b4f5c;
+  --color-whatsapp: #128c7e;
+  --color-whatsapp-hover: #0e6f64;
+  --color-whatsapp-foreground: #ffffff;
+  --color-card: #ffffff;
+  --color-card-foreground: #0c1c21;
+  --color-popover: #ffffff;
+  --color-popover-foreground: #0c1c21;
+  /* Deep scrub-teal panels (social band, footer) stay dark in both themes */
+  --color-panel: #0b4f5c;
+  --color-panel-strong: #083c46;
+  --color-panel-foreground: #eff7f8;
+  /* Light box behind the exported anatomical illustration */
+  --color-plate: #ffffff;
+
+  --font-sans: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
+    SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: 0.8125rem;
+  --text-xs--line-height: 1.5;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.55;
+  --text-base: 1rem;
+  --text-base--line-height: 1.65;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.6;
+  --text-xl: 1.375rem;
+  --text-xl--line-height: 1.35;
+  --text-2xl: 1.75rem;
+  --text-2xl--line-height: 1.25;
+  --text-3xl: 2.125rem;
+  --text-3xl--line-height: 1.15;
+  --text-4xl: 2.75rem;
+  --text-4xl--line-height: 1.08;
+  --text-5xl: 3.5rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 4.25rem;
+  --text-6xl--line-height: 1;
+
+  --radius: 0.5rem;
+}
+
+.dark {
+  --color-background: #071315;
+  --color-surface: #0a1c1f;
+  --color-foreground: #e7f2f1;
+  --color-muted: #0a1c1f;
+  --color-muted-foreground: #93abb0;
+  --color-primary: #6fd0dc;
+  --color-primary-foreground: #04222a;
+  --color-secondary: #0d2226;
+  --color-secondary-foreground: #e7f2f1;
+  --color-teal: #6fd0dc;
+  --color-teal-dark: #9be6ef;
+  --color-teal-light: #8adbe6;
+  --color-teal-glow: #9be6ef;
+  --color-navy: #0d2226;
+  --color-accent: #f2a869;
+  --color-accent-hover: #f7bb85;
+  --color-accent-foreground: #221004;
+  --color-accent-soft: #f6d9a6;
+  --color-destructive: #f08a7f;
+  --color-danger: #f08a7f;
+  --color-border: #1b353a;
+  --color-input: #5f7b80;
+  --color-ring: #6fd0dc;
+  --color-whatsapp: #1aa392;
+  --color-whatsapp-hover: #21b8a5;
+  --color-whatsapp-foreground: #04211d;
+  --color-card: #0d2226;
+  --color-card-foreground: #e7f2f1;
+  --color-popover: #0d2226;
+  --color-popover-foreground: #e7f2f1;
+  --color-panel: #0d3d47;
+  --color-panel-strong: #0a2e36;
+  --color-panel-foreground: #eff7f8;
+  --color-plate: #eef5f5;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  *,
+  ::before,
+  ::after {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  ::selection {
+    background-color: var(--color-primary);
+    color: var(--color-primary-foreground);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* The highlighted words of a heading, fading like the template's name treatment. */
+@utility text-gradient-accent {
+  background-image: linear-gradient(
+    to right,
+    var(--color-teal) 0%,
+    color-mix(in srgb, var(--color-teal) 58%, transparent) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Soft radial wash behind a hero, built from the scrub teal and iodine accents. */
+@utility glow-field {
+  position: relative;
+  isolation: isolate;
+}
+
+.glow-field::before {
+  content: "";
+  position: absolute;
+  inset: -25% -10% auto -10%;
+  z-index: -1;
+  height: 125%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      42rem 26rem at 14% 18%,
+      color-mix(in srgb, var(--color-teal-glow) 24%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      36rem 24rem at 86% 76%,
+      color-mix(in srgb, var(--color-accent) 11%, transparent),
+      transparent 72%
+    );
+}
+
+.dark .glow-field::before {
+  opacity: 0.42;
+}
+
+/* Hairline card with the template's tiny lift and optional accent edge. */
+@utility card-surface {
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+  color: var(--color-card-foreground);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.04);
+}
+
+/* Kept outside layers so it wins over utility outline/ring resets on the teal panels */
+.on-teal :focus-visible {
+  outline-color: var(--color-panel-foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
