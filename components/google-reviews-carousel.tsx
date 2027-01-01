@@ -1,8 +1,9 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
+import Autoplay from "embla-carousel-autoplay"
 import useEmblaCarousel from "embla-carousel-react"
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play } from "lucide-react"
 
 import { GoogleGMark } from "@/components/google-g-mark"
 import { RatingStars } from "@/components/rating-stars"
@@ -29,7 +30,13 @@ export type ReviewsCarouselLabels = {
   viewOnGoogle: string
   readAll: string
   opensInNewTab: string
+  pauseAutoplay: string
+  playAutoplay: string
 }
+
+const AUTOPLAY_DELAY_MS = 5000
+
+type AutoplayIntent = "auto" | "on" | "off"
 
 const controlButtonClass =
   "inline-flex size-11 items-center justify-center rounded-full border border-panel-foreground/25 bg-panel-foreground/10 text-panel-foreground transition-colors hover:border-panel-foreground hover:bg-panel-foreground hover:text-panel disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-panel-foreground/25 disabled:hover:bg-panel-foreground/10 disabled:hover:text-panel-foreground"
@@ -51,14 +58,55 @@ export function GoogleReviewsCarousel({
   mapsUri: string
   labels: ReviewsCarouselLabels
 }) {
-  const [emblaRef, emblaApi] = useEmblaCarousel({
-    align: "start",
-    containScroll: "trimSnaps",
-  })
+  // Hover, focus and drag pausing are handled below so a manual pause is never undone by them.
+  const [autoplayPlugin] = useState(() =>
+    Autoplay({
+      delay: AUTOPLAY_DELAY_MS,
+      playOnInit: false,
+      stopOnInteraction: true,
+      stopOnMouseEnter: false,
+      stopOnFocusIn: false,
+    }),
+  )
+  const [emblaRef, emblaApi] = useEmblaCarousel(
+    { align: "start", containScroll: "trimSnaps" },
+    [autoplayPlugin],
+  )
   const [snapCount, setSnapCount] = useState(0)
   const [selectedIndex, setSelectedIndex] = useState(0)
   const [canScrollPrev, setCanScrollPrev] = useState(false)
   const [canScrollNext, setCanScrollNext] = useState(false)
+  const [autoplayIntent, setAutoplayIntent] = useState<AutoplayIntent>("auto")
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false)
+
+  useEffect(() => {
+    const query = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const syncPreference = () => setPrefersReducedMotion(query.matches)
+    syncPreference()
+    query.addEventListener("change", syncPreference)
+    return () => query.removeEventListener("change", syncPreference)
+  }, [])
+
+  const autoplayEnabled =
+    snapCount > 1 &&
+    (autoplayIntent === "on" || (autoplayIntent === "auto" && !prefersReducedMotion))
+
+  useEffect(() => {
+    if (!emblaApi) return
+    if (autoplayEnabled) {
+      autoplayPlugin.play()
+    } else {
+      autoplayPlugin.stop()
+    }
+  }, [emblaApi, autoplayPlugin, autoplayEnabled])
+
+  const pauseAutoplay = () => {
+    if (autoplayEnabled) autoplayPlugin.stop()
+  }
+
+  const resumeAutoplay = () => {
+    if (autoplayEnabled) autoplayPlugin.play()
+  }
 
   const syncSelection = useCallback((api: NonNullable<typeof emblaApi>) => {
     setSelectedIndex(api.selectedScrollSnap())
@@ -87,6 +135,13 @@ export function GoogleReviewsCarousel({
       aria-roledescription="carousel"
       aria-label={labels.carousel}
       tabIndex={0}
+      onMouseEnter={pauseAutoplay}
+      onMouseLeave={resumeAutoplay}
+      onFocus={pauseAutoplay}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) resumeAutoplay()
+      }}
+      onPointerUp={resumeAutoplay}
       onKeyDown={(event) => {
         if (event.key === "ArrowLeft") {
           event.preventDefault()
@@ -168,7 +223,7 @@ export function GoogleReviewsCarousel({
         )}
       >
         {hasMultipleSlides ? (
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               aria-label={labels.prev}
@@ -209,6 +264,19 @@ export function GoogleReviewsCarousel({
               className={controlButtonClass}
             >
               <ChevronRight aria-hidden="true" className="size-5" />
+            </button>
+
+            <button
+              type="button"
+              aria-label={autoplayEnabled ? labels.pauseAutoplay : labels.playAutoplay}
+              onClick={() => setAutoplayIntent(autoplayEnabled ? "off" : "on")}
+              className={controlButtonClass}
+            >
+              {autoplayEnabled ? (
+                <Pause aria-hidden="true" className="size-5" />
+              ) : (
+                <Play aria-hidden="true" className="size-5" />
+              )}
             </button>
           </div>
         ) : null}

@@ -133,6 +133,8 @@ export async function ReviewsSection({
               prev: t.reviews.prev,
               next: t.reviews.next,
               goTo: t.reviews.goTo,
+              pauseAutoplay: t.reviews.pauseAutoplay,
+              playAutoplay: t.reviews.playAutoplay,
               ratingAria: t.reviews.ratingAria,
               viewOnGoogle: t.reviews.viewOnGoogle,
               readAll: t.reviews.readAll,
