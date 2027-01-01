@@ -5,6 +5,7 @@ import { Menu, MessageCircle, Phone } from "lucide-react"
 
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLocale } from "@/components/locale-provider"
+import { SiteLogo } from "@/components/site-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { Button } from "@/components/ui/button"
 import {
@@ -36,14 +37,17 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
       <div className="mx-auto flex min-h-16 max-w-6xl items-center gap-3 px-5 md:min-h-20 md:px-8">
         <a
           href="#top"
-          className="flex min-w-0 flex-col justify-center rounded-md py-1.5"
+          className="flex min-w-0 items-center gap-2 rounded-md py-1.5 md:gap-3"
         >
-          <span className="text-[15px] font-bold tracking-tight min-[440px]:text-base md:text-lg">
-            <span className="text-gradient-accent min-[440px]:hidden">{t.hero.shortName}</span>
-            <span className="text-gradient-accent hidden min-[440px]:inline">{t.hero.name}</span>
-          </span>
-          <span className="hidden text-xs leading-tight text-muted-foreground md:block md:whitespace-nowrap">
-            {t.header.subtitle}
+          <SiteLogo priority />
+          <span className="flex min-w-0 flex-col justify-center">
+            <span className="text-[13px] font-bold leading-tight tracking-tight min-[440px]:text-base md:text-lg">
+              <span className="text-gradient-accent min-[440px]:hidden">{t.hero.shortName}</span>
+              <span className="text-gradient-accent hidden min-[440px]:inline">{t.hero.name}</span>
+            </span>
+            <span className="hidden text-xs leading-tight text-muted-foreground md:block md:whitespace-nowrap">
+              {t.header.subtitle}
+            </span>
           </span>
         </a>
 

@@ -85,6 +85,10 @@ function buildStructuredData() {
     name: doctor.name,
     url: `${siteOrigin}/`,
     image: `${siteOrigin}${profilePhoto.src}`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${siteOrigin}/logo.svg`,
+    },
     description: siteDescription,
     medicalSpecialty: "Gastroenterologic",
     ...(contact.phone ? { telephone: contact.phone.href.replace("tel:", "") } : {}),

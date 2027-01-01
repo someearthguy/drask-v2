@@ -1,5 +1,6 @@
 import { ArrowUp } from "lucide-react"
 
+import { SiteLogo } from "@/components/site-logo"
 import { hospital } from "@/lib/content"
 import { externalLinkProps } from "@/lib/contact-props"
 import type { PublicContact } from "@/lib/site-config"
@@ -21,9 +22,12 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
       <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8 md:py-16">
         <div className="grid gap-8 md:grid-cols-3 md:gap-10">
           <div>
-            <p className="text-2xl font-bold tracking-[-0.03em] text-panel-foreground">
-              {t.hero.name}
-            </p>
+            <div className="flex items-center gap-3">
+              <SiteLogo className="size-11 rounded-2xl md:size-12" />
+              <p className="text-2xl font-bold tracking-[-0.03em] text-panel-foreground">
+                {t.hero.name}
+              </p>
+            </div>
             <p className="mt-1 hidden text-base text-panel-foreground/80 md:block">
               {t.hero.qualification}
             </p>
