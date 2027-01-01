@@ -23,13 +23,11 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
       <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8 md:py-16">
         <div className="grid gap-8 md:grid-cols-3 md:gap-10">
           <div>
-            <div className="flex items-center gap-3">
-              <SiteLogo className="size-11 rounded-2xl md:size-12" />
-              <p className="text-2xl font-bold tracking-[-0.03em] text-panel-foreground">
-                {t.hero.name}
-              </p>
-            </div>
-            <p className="mt-1 hidden text-base text-panel-foreground/80 md:block">
+            <SiteLogo className="size-11 rounded-2xl md:size-12" />
+            <p className="mt-4 text-xl font-bold leading-tight tracking-[-0.03em] text-panel-foreground md:text-2xl">
+              {t.hero.name}
+            </p>
+            <p className="mt-2 hidden text-base text-panel-foreground/80 md:block">
               {t.hero.qualification}
             </p>
             <p className="mt-4 max-w-sm text-pretty text-base text-panel-foreground/80">

@@ -33,16 +33,19 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
     { href: "#contact", label: t.nav.contact },
   ]
 
+  // Gallery stays in the sheet, footer and page body; the desktop bar needs that room for the full name lockup.
+  const desktopLinks = links.filter((link) => link.href !== "#gallery")
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex min-h-16 max-w-6xl items-center gap-3 px-5 md:min-h-20 md:px-8">
         <a
           href="#top"
-          className="flex min-w-0 items-center gap-2 rounded-md py-1.5 md:gap-3"
+          className="flex min-w-0 items-center gap-2 rounded-md py-1.5 md:shrink-0 md:gap-3"
         >
           <SiteLogo priority />
-          <span className="flex min-w-0 flex-col justify-center">
-            <span className="text-[13px] font-bold leading-tight tracking-tight min-[440px]:text-base md:text-lg">
+          <span className="flex flex-col justify-center">
+            <span className="text-[13px] font-bold leading-tight tracking-tight min-[440px]:text-base md:whitespace-nowrap md:text-lg">
               <span className="text-gradient-accent min-[440px]:hidden">{t.hero.shortName}</span>
               <span className="text-gradient-accent hidden min-[440px]:inline">{t.hero.name}</span>
             </span>
@@ -53,11 +56,11 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
         </a>
 
         <nav aria-label={t.nav.primary} className="ml-auto hidden shrink-0 items-center xl:flex">
-          {links.map((link) => (
+          {desktopLinks.map((link) => (
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-2 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
