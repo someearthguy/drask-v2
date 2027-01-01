@@ -1,0 +1,227 @@
+"use client"
+
+import { useCallback, useEffect, useState } from "react"
+import useEmblaCarousel from "embla-carousel-react"
+import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react"
+
+import { GoogleGMark } from "@/components/google-g-mark"
+import { RatingStars } from "@/components/rating-stars"
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { externalLinkProps } from "@/lib/contact-props"
+import { cn } from "@/lib/utils"
+
+export type ReviewSlide = {
+  id: string
+  author: string
+  photoUri: string | null
+  rating: number
+  text: string
+  dateLabel: string | null
+  reviewUri: string | null
+}
+
+export type ReviewsCarouselLabels = {
+  carousel: string
+  prev: string
+  next: string
+  goTo: string
+  ratingAria: string
+  viewOnGoogle: string
+  readAll: string
+  opensInNewTab: string
+}
+
+const controlButtonClass =
+  "inline-flex size-11 items-center justify-center rounded-full border border-panel-foreground/25 bg-panel-foreground/10 text-panel-foreground transition-colors hover:border-panel-foreground hover:bg-panel-foreground hover:text-panel disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:border-panel-foreground/25 disabled:hover:bg-panel-foreground/10 disabled:hover:text-panel-foreground"
+
+function initialsFor(name: string): string {
+  const parts = name.trim().split(/\s+/).filter(Boolean)
+  if (parts.length === 0) return "G"
+  const first = parts[0].charAt(0)
+  const last = parts.length > 1 ? parts[parts.length - 1].charAt(0) : ""
+  return `${first}${last}`.toUpperCase() || "G"
+}
+
+export function GoogleReviewsCarousel({
+  reviews,
+  mapsUri,
+  labels,
+}: {
+  reviews: ReviewSlide[]
+  mapsUri: string
+  labels: ReviewsCarouselLabels
+}) {
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    align: "start",
+    containScroll: "trimSnaps",
+  })
+  const [snapCount, setSnapCount] = useState(0)
+  const [selectedIndex, setSelectedIndex] = useState(0)
+  const [canScrollPrev, setCanScrollPrev] = useState(false)
+  const [canScrollNext, setCanScrollNext] = useState(false)
+
+  const syncSelection = useCallback((api: NonNullable<typeof emblaApi>) => {
+    setSelectedIndex(api.selectedScrollSnap())
+    setCanScrollPrev(api.canScrollPrev())
+    setCanScrollNext(api.canScrollNext())
+  }, [])
+
+  useEffect(() => {
+    if (!emblaApi) return
+    const syncSnaps = () => {
+      setSnapCount(emblaApi.scrollSnapList().length)
+      syncSelection(emblaApi)
+    }
+    syncSnaps()
+    emblaApi.on("select", syncSelection).on("reInit", syncSnaps)
+    return () => {
+      emblaApi.off("select", syncSelection).off("reInit", syncSnaps)
+    }
+  }, [emblaApi, syncSelection])
+
+  const hasMultipleSlides = snapCount > 1
+
+  return (
+    <div
+      role="region"
+      aria-roledescription="carousel"
+      aria-label={labels.carousel}
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") {
+          event.preventDefault()
+          emblaApi?.scrollPrev()
+        } else if (event.key === "ArrowRight") {
+          event.preventDefault()
+          emblaApi?.scrollNext()
+        }
+      }}
+      className="rounded-xl"
+    >
+      <div ref={emblaRef} className="overflow-hidden">
+        <ul className="-ml-4 flex touch-pan-y items-stretch">
+          {reviews.map((review, index) => (
+            <li
+              key={review.id}
+              aria-label={`${index + 1} / ${reviews.length}`}
+              className="min-w-0 flex-[0_0_88%] pl-4 sm:flex-[0_0_62%] lg:flex-[0_0_44%]"
+            >
+              <figure className="flex h-full flex-col rounded-xl border border-panel-foreground/15 bg-panel-strong p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 items-center gap-3">
+                    <Avatar className="size-11 border border-panel-foreground/15">
+                      {review.photoUri ? (
+                        <AvatarImage
+                          src={review.photoUri}
+                          alt=""
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : null}
+                      <AvatarFallback className="bg-panel-foreground/10 text-sm font-semibold text-panel-foreground">
+                        {initialsFor(review.author)}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0">
+                      <p className="truncate text-base font-semibold text-panel-foreground">
+                        {review.author}
+                      </p>
+                      {review.dateLabel ? (
+                        <p className="text-sm text-panel-foreground/70">
+                          {review.dateLabel}
+                        </p>
+                      ) : null}
+                    </div>
+                  </div>
+                  <GoogleGMark className="size-5 shrink-0" />
+                </div>
+
+                <blockquote className="mt-4 flex-1 text-pretty text-base leading-relaxed text-panel-foreground/90">
+                  <p className="line-clamp-8">{review.text}</p>
+                </blockquote>
+
+                <figcaption className="mt-5 flex items-center justify-between gap-3 border-t border-panel-foreground/15 pt-3">
+                  <RatingStars
+                    rating={review.rating}
+                    label={`${labels.ratingAria}: ${review.rating} / 5`}
+                  />
+                  {review.reviewUri ? (
+                    <a
+                      {...externalLinkProps(review.reviewUri)}
+                      className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-panel-foreground underline-offset-4 hover:underline"
+                    >
+                      {labels.viewOnGoogle}
+                      <ArrowUpRight aria-hidden="true" className="size-4" />
+                      <span className="sr-only"> {labels.opensInNewTab}</span>
+                    </a>
+                  ) : null}
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div
+        className={cn(
+          "mt-6 flex flex-wrap items-center gap-4",
+          hasMultipleSlides ? "justify-between" : "justify-end",
+        )}
+      >
+        {hasMultipleSlides ? (
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label={labels.prev}
+              onClick={() => emblaApi?.scrollPrev()}
+              disabled={!canScrollPrev}
+              className={controlButtonClass}
+            >
+              <ChevronLeft aria-hidden="true" className="size-5" />
+            </button>
+
+            <div className="flex items-center">
+              {Array.from({ length: snapCount }, (_, index) => (
+                <button
+                  key={index}
+                  type="button"
+                  aria-label={`${labels.goTo} ${index + 1}`}
+                  aria-current={index === selectedIndex ? "true" : undefined}
+                  onClick={() => emblaApi?.scrollTo(index)}
+                  className="group inline-flex min-h-11 items-center px-1.5"
+                >
+                  <span
+                    className={cn(
+                      "h-2 rounded-full transition-all",
+                      index === selectedIndex
+                        ? "w-6 bg-accent-soft"
+                        : "w-2 bg-panel-foreground/35 group-hover:bg-panel-foreground/70",
+                    )}
+                  />
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              aria-label={labels.next}
+              onClick={() => emblaApi?.scrollNext()}
+              disabled={!canScrollNext}
+              className={controlButtonClass}
+            >
+              <ChevronRight aria-hidden="true" className="size-5" />
+            </button>
+          </div>
+        ) : null}
+
+        <a
+          {...externalLinkProps(mapsUri)}
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-full px-2 text-base font-semibold text-panel-foreground underline-offset-4 hover:underline"
+        >
+          {labels.readAll}
+          <ArrowUpRight aria-hidden="true" className="size-5" />
+          <span className="sr-only"> {labels.opensInNewTab}</span>
+        </a>
+      </div>
+    </div>
+  )
+}

@@ -27,7 +27,7 @@ const nextConfig = {
           {
             key: "Content-Security-Policy-Report-Only",
             value:
-              "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://vitals.vercel-insights.com; frame-src https://www.google.com https://maps.google.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'",
+              "default-src 'self'; img-src 'self' data: blob: https://*.googleusercontent.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; connect-src 'self' https://vitals.vercel-insights.com; frame-src https://www.google.com https://maps.google.com; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'",
           },
         ],
       },

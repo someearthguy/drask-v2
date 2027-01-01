@@ -25,6 +25,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
 
   const links = [
     { href: "#treatments", label: t.nav.treatments },
+    { href: "#reviews", label: t.nav.reviews },
     { href: "#about", label: t.nav.about },
     { href: "#appointments", label: t.nav.appointments },
     { href: "#gallery", label: t.nav.gallery },

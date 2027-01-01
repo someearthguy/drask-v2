@@ -9,6 +9,7 @@ export const en = {
   nav: {
     primary: "Primary",
     treatments: "Treatments",
+    reviews: "Reviews",
     about: "About",
     appointments: "Appointments",
     gallery: "Gallery",
@@ -82,6 +83,18 @@ export const en = {
     jumpToProcedures: "See other procedures",
     otherHeading: "Other GI and onco-surgery procedures",
     otherSubheading: "Additional procedures that go beyond a single organ.",
+  },
+  reviews: {
+    eyebrow: "Google reviews",
+    heading: "What patients say",
+    intro: "Reviews written by patients on Google Maps, shown exactly as they were posted.",
+    ratingAria: "Google rating",
+    countSuffix: "Google reviews",
+    readAll: "Read all reviews on Google",
+    viewOnGoogle: "View on Google",
+    prev: "Previous review",
+    next: "Next review",
+    goTo: "Go to review",
   },
   about: {
     heading: "About Dr. Khod",
@@ -207,6 +220,7 @@ export const hi: Dictionary = {
   nav: {
     primary: "मुख्य मेन्यू",
     treatments: "उपचार",
+    reviews: "समीक्षाएँ",
     about: "परिचय",
     appointments: "अपॉइंटमेंट",
     gallery: "गैलरी",
@@ -280,6 +294,18 @@ export const hi: Dictionary = {
     jumpToProcedures: "अन्य प्रक्रियाएँ देखें",
     otherHeading: "अन्य जीआई व ऑन्को-सर्जरी प्रक्रियाएँ",
     otherSubheading: "किसी एक अंग से आगे की अतिरिक्त प्रक्रियाएँ।",
+  },
+  reviews: {
+    eyebrow: "Google समीक्षाएँ",
+    heading: "मरीज़ क्या कहते हैं",
+    intro: "Google Maps पर मरीज़ों द्वारा लिखी गई समीक्षाएँ, जैसी पोस्ट की गई हैं वैसी ही।",
+    ratingAria: "Google रेटिंग",
+    countSuffix: "Google समीक्षाएँ",
+    readAll: "Google पर सभी समीक्षाएँ पढ़ें",
+    viewOnGoogle: "Google पर देखें",
+    prev: "पिछली समीक्षा",
+    next: "अगली समीक्षा",
+    goTo: "समीक्षा पर जाएँ",
   },
   about: {
     heading: "डॉ. खोड के बारे में",
