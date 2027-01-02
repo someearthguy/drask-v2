@@ -15,7 +15,7 @@ export function HeroSection({ t, contact }: { t: Dictionary; contact: PublicCont
       <div className="mx-auto max-w-6xl px-5 pb-14 pt-10 md:px-8 md:pb-24 md:pt-20">
         <div className="grid items-center gap-10 md:grid-cols-[1.1fr_0.9fr] md:gap-x-14">
           <div className="min-w-0 text-center md:text-left">
-            <h1 className="text-balance text-3xl leading-[1.08] font-bold tracking-[-0.04em] text-foreground sm:text-4xl md:text-5xl">
+            <h1 className="text-balance text-3xl leading-[1.08] font-bold tracking-[-0.022em] text-foreground sm:text-4xl md:text-5xl">
               {t.hero.headline}
             </h1>
 

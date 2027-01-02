@@ -12,6 +12,7 @@ type LazyMapProps = {
 export function LazyMap({ src, title, loadingLabel }: LazyMapProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const [visible, setVisible] = useState(false)
+  const [loaded, setLoaded] = useState(false)
 
   useEffect(() => {
     const node = containerRef.current
@@ -45,12 +46,14 @@ export function LazyMap({ src, title, loadingLabel }: LazyMapProps) {
           loading="lazy"
           allowFullScreen
           referrerPolicy="no-referrer-when-downgrade"
+          onLoad={() => setLoaded(true)}
           className="absolute inset-0 h-full w-full border-0"
         />
-      ) : (
+      ) : null}
+      {visible && loaded ? null : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 flex items-center justify-center text-base text-muted-foreground"
+          className="pointer-events-none absolute inset-0 flex items-center justify-center text-base text-muted-foreground"
         >
           {loadingLabel}
         </div>

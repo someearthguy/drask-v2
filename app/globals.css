@@ -47,12 +47,13 @@
   /* Light box behind the exported anatomical illustration */
   --color-plate: #ffffff;
 
-  --font-sans: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
-  --font-mono: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
-  --font-serif: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-source-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-devanagari), Georgia,
+    "Times New Roman", serif;
+  /* No monospace family is used on the site; keep the utility mapped to the body face. */
+  --font-mono: var(--font-source-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui,
+    sans-serif;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
@@ -146,10 +147,10 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
@@ -218,6 +219,257 @@
 /* Kept outside layers so it wins over utility outline/ring resets on the teal panels */
 .on-teal :focus-visible {
   outline-color: var(--color-panel-foreground);
+}
+
+/* Organ diagram: guided-tour sheen on the focused label button. */
+@keyframes gi-tour-sheen {
+  0% {
+    transform: translateX(-180%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+
+.gi-tour-sheen::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-primary-foreground) 42%, transparent),
+    transparent
+  );
+  transform: translateX(-180%) skewX(-18deg);
+  animation: gi-tour-sheen 1.7s cubic-bezier(0.5, 0, 0.4, 1) infinite;
+  pointer-events: none;
+}
+
+/* Organ diagram: flowing leader line from the focused button to its organ. */
+@keyframes gi-leader-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.gi-leader-flow {
+  stroke-dasharray: 2.5 6.5;
+  animation: gi-leader-flow 0.8s linear infinite;
+}
+
+/* Organ diagram: ripple on the point where the focused leader lands. */
+@keyframes gi-target-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.gi-target-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gi-target-ring 1.5s ease-out infinite;
+}
+
+/* Organ diagram: organ label buttons. Raised fill, solid border and a pressdown state make
+   it obvious they are controls rather than captions. */
+.gi-organ-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  width: var(--rail);
+  min-height: 2.75rem;
+  padding: 0.2rem 0.3rem;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  hyphens: auto;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 55%, var(--color-border));
+  border-radius: 0.9rem;
+  background-color: color-mix(in srgb, var(--color-primary) 16%, var(--color-card));
+  color: var(--color-foreground);
+  box-shadow:
+    0 3px 0 0 color-mix(in srgb, var(--color-primary) 62%, transparent),
+    0 8px 16px -8px rgb(0 0 0 / 0.5);
+  transform: translateY(-50%);
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 140ms ease,
+    transform 140ms ease,
+    opacity 180ms ease;
+}
+
+.gi-organ-btn:hover {
+  border-color: var(--color-primary);
+  background-color: color-mix(in srgb, var(--color-primary) 28%, var(--color-card));
+  transform: translateY(calc(-50% - 1px));
+}
+
+/* Pressing collapses the raised lip, so the button visibly moves down. */
+.gi-organ-btn:active {
+  transform: translateY(calc(-50% + 3px));
+  box-shadow:
+    0 0 0 0 color-mix(in srgb, var(--color-primary) 62%, transparent),
+    0 2px 6px -4px rgb(0 0 0 / 0.5);
+}
+
+.gi-organ-btn[data-filled="true"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow:
+    0 3px 0 0 color-mix(in srgb, var(--color-primary) 45%, var(--color-background)),
+    0 12px 20px -8px color-mix(in srgb, var(--color-primary) 60%, transparent);
+}
+
+.gi-organ-btn[data-filled="true"]:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  transform: translateY(calc(-50% - 1px));
+}
+
+.gi-organ-btn[data-filled="true"]:active {
+  transform: translateY(calc(-50% + 3px));
+  box-shadow:
+    0 0 0 0 color-mix(in srgb, var(--color-primary) 45%, var(--color-background)),
+    0 2px 6px -4px rgb(0 0 0 / 0.5);
+}
+
+.gi-organ-btn__arrow {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.375rem;
+  height: 1.375rem;
+  border-radius: 999px;
+  background-color: var(--color-primary);
+  color: var(--color-primary-foreground);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.3);
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.gi-organ-btn[data-filled="true"] .gi-organ-btn__arrow {
+  background-color: var(--color-primary-foreground);
+  color: var(--color-primary);
+}
+
+.gi-organ-btn__bar {
+  flex-shrink: 0;
+  align-self: stretch;
+  width: 3px;
+  margin-block: 0.3rem;
+  border-radius: 999px;
+  background-color: var(--organ-accent, var(--color-primary));
+}
+
+/* Small phones: shrink the button chrome so long labels such as "Gallbladder" stay on one line. */
+@media (max-width: 420px) {
+  .gi-organ-btn {
+    gap: 0.12rem;
+    padding: 0.15rem 0.2rem;
+    font-size: 12px;
+  }
+
+  .gi-organ-btn__arrow {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+}
+
+/* Organ diagram: "Tap an organ" cue — beating button, expanding ripples and a floating label. */
+@keyframes gi-tap-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.gi-tap-float {
+  animation: gi-tap-float 1.9s ease-in-out infinite;
+}
+
+@keyframes gi-tap-beat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.1);
+  }
+}
+
+.gi-tap-beat {
+  animation: gi-tap-beat 1.9s ease-in-out infinite;
+}
+
+@keyframes gi-tap-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(2.5);
+    opacity: 0;
+  }
+}
+
+.gi-tap-ring {
+  animation: gi-tap-ring 1.7s cubic-bezier(0.2, 0.7, 0.35, 1) infinite;
+}
+
+.gi-tap-ring--late {
+  animation-delay: 0.57s;
+}
+
+.gi-tap-ring--later {
+  animation-delay: 1.14s;
+}
+
+@keyframes gi-tap-finger {
+  0%,
+  36%,
+  72%,
+  100% {
+    transform: translateY(-3px) scale(1);
+  }
+  46%,
+  52% {
+    transform: translateY(3px) scale(0.84);
+  }
+}
+
+.gi-tap-finger {
+  animation: gi-tap-finger 1.9s ease-in-out infinite;
+}
+
+@keyframes gi-tap-label {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+
+.gi-tap-label {
+  animation: gi-tap-label 1.9s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

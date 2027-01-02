@@ -23,6 +23,18 @@ export const ORGAN_ORDER: OrganId[] = [
   "hernia",
 ]
 
+/** Order the guided tour visits organs: down the digestive tract, top to bottom. */
+export const ORGAN_TOUR_ORDER: OrganId[] = [
+  "esophagus",
+  "stomach",
+  "liver",
+  "gallbladder",
+  "pancreas",
+  "small-intestine",
+  "colon",
+  "hernia",
+]
+
 export type Bilingual = Record<Locale, string>
 
 export type TreatmentItem = {

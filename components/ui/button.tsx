@@ -11,6 +11,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground hover:bg-teal-dark",
         accent: "bg-accent text-accent-foreground hover:bg-accent-hover",
+        whatsapp:
+          "bg-whatsapp text-whatsapp-foreground hover:bg-whatsapp-hover",
         outline:
           "border border-border bg-background text-foreground hover:border-primary hover:text-primary",
         ghost: "text-foreground hover:bg-surface",

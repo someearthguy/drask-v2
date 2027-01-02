@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import type { Metadata, Viewport } from "next"
 import { Analytics } from "@vercel/analytics/next"
-import { JetBrains_Mono, Noto_Sans_Devanagari } from "next/font/google"
+import { Noto_Sans_Devanagari, Source_Sans_3, Source_Serif_4 } from "next/font/google"
 
 import "./globals.css"
 import { LocaleProvider } from "@/components/locale-provider"
@@ -12,9 +12,15 @@ import { doctor, education, hospital, profilePhoto } from "@/lib/content"
 import { getServerDictionary } from "@/lib/i18n"
 import { contact, siteOrigin } from "@/lib/site-config"
 
-const jetbrainsMono = JetBrains_Mono({
+const sourceSerif = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-jetbrains-mono",
+  variable: "--font-source-serif",
+  display: "swap",
+})
+
+const sourceSans = Source_Sans_3({
+  subsets: ["latin"],
+  variable: "--font-source-sans",
   display: "swap",
 })
 
@@ -145,7 +151,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
     <html
       lang={locale}
       suppressHydrationWarning
-      className={`${jetbrainsMono.variable} ${notoDevanagari.variable} bg-background`}
+      className={`${sourceSerif.variable} ${sourceSans.variable} ${notoDevanagari.variable} bg-background`}
     >
       <body className="font-sans antialiased">
         <ThemeProvider>

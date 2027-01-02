@@ -24,11 +24,11 @@ export default async function HomePage() {
         <FiguresSection t={t} contact={contact} />
         <TreatmentsSection t={t} />
         <ReviewsSection t={t} locale={locale} />
-        <AboutSection t={t} />
         <AppointmentsSection t={t} contact={contact} />
+        <ContactSection t={t} />
+        <AboutSection t={t} />
         <GallerySection t={t} />
         <PublicationsSection t={t} />
-        <ContactSection t={t} contact={contact} />
         <SocialFollowSection t={t} social={social} />
       </main>
       <SiteFooter t={t} contact={contact} />

@@ -14,25 +14,21 @@ export function AboutSection({ t }: { t: Dictionary }) {
   return (
     <section id="about" className="scroll-mt-24 border-b border-border bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <h2 className="text-balance text-center text-3xl font-bold tracking-[-0.04em] text-foreground md:text-4xl">
+        <h2 className="text-balance text-center text-3xl font-bold tracking-[-0.022em] text-foreground md:text-4xl">
           {t.about.heading}
         </h2>
 
         <div className="mt-10 grid gap-12 md:mt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div>
-            <div className="flex max-w-2xl flex-col gap-4">
-              <p className="text-pretty text-lg text-foreground">{lead}</p>
+          {/* Stretches to the height of the education list beside it on desktop. */}
+          <div className="flex flex-col justify-center gap-4 rounded-lg border border-border bg-card p-6 text-card-foreground shadow-2xs md:p-8">
+            <p className="text-pretty text-lg text-foreground">{lead}</p>
 
-              <div
-                id={moreId}
-                className={`${expanded ? "flex" : "hidden md:flex"} flex-col gap-4`}
-              >
-                {rest.map((paragraph, index) => (
-                  <p key={index} className="text-pretty text-lg text-foreground">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+            <div id={moreId} className={`${expanded ? "flex" : "hidden md:flex"} flex-col gap-4`}>
+              {rest.map((paragraph, index) => (
+                <p key={index} className="text-pretty text-lg text-foreground">
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
             {rest.length > 0 ? (
@@ -41,7 +37,7 @@ export function AboutSection({ t }: { t: Dictionary }) {
                 aria-expanded={expanded}
                 aria-controls={moreId}
                 onClick={() => setExpanded((open) => !open)}
-                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary underline-offset-4 hover:underline md:hidden"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 self-start text-base font-semibold text-primary underline-offset-4 hover:underline md:hidden"
               >
                 {expanded ? t.about.readLess : t.about.readMore}
                 <ChevronDown
