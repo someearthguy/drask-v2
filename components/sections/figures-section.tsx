@@ -3,10 +3,11 @@ import type { Dictionary } from "@/lib/translations"
 
 export function FiguresSection({ t, contact }: { t: Dictionary; contact: PublicContact }) {
   const figures = [
-    ...(contact.experience
-      ? [{ value: contact.experience, label: t.figures.experienceLabel }]
-      : []),
     { value: t.figures.surgeries, label: t.figures.surgeriesLabel },
+    {
+      value: contact.experience ?? t.figures.experience,
+      label: t.figures.experienceLabel,
+    },
     { value: t.figures.publications, label: t.figures.publicationsLabel },
   ]
 

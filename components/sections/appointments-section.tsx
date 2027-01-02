@@ -1,5 +1,6 @@
 import { MapPin, Phone } from "lucide-react"
 
+import { ContactActionLink } from "@/components/contact-action-link"
 import { LazyMap } from "@/components/lazy-map"
 import { Button } from "@/components/ui/button"
 import { hospital } from "@/lib/content"
@@ -41,56 +42,51 @@ export function AppointmentsSection({
               {contact.phone ? (
                 <div className="mt-3">
                   <p className="text-base text-muted-foreground">{t.contact.doctorNumber}</p>
-                  <p className="mt-0.5 flex flex-wrap items-center gap-x-4">
-                    <a
-                      href={contact.phone.href}
-                      className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
-                    >
+                  <div className="mt-2 flex flex-wrap gap-2.5">
+                    <ContactActionLink kind="call" href={contact.phone.href}>
                       {contact.phone.display}
-                    </a>
+                    </ContactActionLink>
                     {contact.whatsapp ? (
-                      <a
+                      <ContactActionLink
+                        kind="whatsapp"
                         {...externalLinkProps(contact.whatsapp.href)}
-                        className="inline-flex min-h-11 items-center rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
                       >
                         {t.actions.whatsapp}
                         <span className="sr-only"> {contact.whatsapp.display} {t.actions.opensInNewTab}</span>
-                      </a>
+                      </ContactActionLink>
                     ) : null}
-                  </p>
+                  </div>
                 </div>
               ) : null}
               <p className="mt-4 text-base text-muted-foreground">{t.contact.hospitalNumbers}</p>
-              <div className="mt-0.5 flex flex-wrap gap-x-4">
+              <div className="mt-2 flex flex-wrap gap-2.5">
                 {hospital.phones.map((phone) => (
-                  <a
-                    key={phone.href}
-                    href={phone.href}
-                    className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full text-lg font-semibold text-primary underline-offset-4 hover:underline"
-                  >
+                  <ContactActionLink key={phone.href} kind="call" href={phone.href}>
                     {phone.display}
-                  </a>
+                  </ContactActionLink>
                 ))}
               </div>
               {hospital.email ? (
-                <p className="mt-0.5">
-                  <a
+                <div className="mt-2 flex flex-wrap gap-2.5">
+                  <ContactActionLink
+                    kind="email"
                     href={`mailto:${hospital.email}`}
-                    className="inline-flex min-h-11 w-fit max-w-full items-center break-all rounded-full text-base font-semibold text-primary underline-offset-4 hover:underline"
+                    className="break-all"
                   >
                     {hospital.email}
-                  </a>
-                </p>
+                  </ContactActionLink>
+                </div>
               ) : null}
               {contact.email ? (
-                <p className="mt-1">
-                  <a
+                <div className="mt-2 flex flex-wrap gap-2.5">
+                  <ContactActionLink
+                    kind="email"
                     href={`mailto:${contact.email}`}
-                    className="inline-flex min-h-11 w-fit max-w-full items-center break-all rounded-full text-base text-primary underline-offset-4 hover:underline"
+                    className="break-all"
                   >
                     {contact.email}
-                  </a>
-                </p>
+                  </ContactActionLink>
+                </div>
               ) : null}
             </div>
 

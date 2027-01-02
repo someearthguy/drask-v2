@@ -21,7 +21,7 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
   return (
     <footer className="on-teal bg-panel-strong pt-0 pb-[calc(env(safe-area-inset-bottom)+5.5rem)] text-panel-foreground md:pb-0">
       <div className="mx-auto max-w-6xl px-5 pt-10 md:px-8 md:py-16">
-        <div className="grid gap-8 md:grid-cols-3 md:gap-10">
+        <div className="grid gap-8 md:grid-cols-[1.6fr_0.85fr_1.15fr] md:gap-10">
           <div>
             <SiteLogo className="size-11 rounded-2xl md:size-12" />
             <p className="mt-4 text-xl font-bold leading-tight tracking-[-0.03em] text-panel-foreground md:text-2xl">
@@ -30,10 +30,10 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
             <p className="mt-2 hidden text-base text-panel-foreground/80 md:block">
               {t.hero.qualification}
             </p>
-            <p className="mt-4 max-w-sm text-pretty text-base text-panel-foreground/80">
+            <p className="mt-4 max-w-lg text-pretty text-base text-panel-foreground/80">
               {t.footer.disclaimer}
             </p>
-            <p className="mt-3 hidden max-w-sm text-pretty text-base text-panel-foreground/80 md:block">
+            <p className="mt-3 hidden max-w-lg text-pretty text-base text-panel-foreground/80 md:block">
               {t.footer.emergency}
               {hospital.phones[0] ? ` ${hospital.phones[0].display}.` : "."}
             </p>

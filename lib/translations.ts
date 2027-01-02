@@ -41,7 +41,7 @@ export const en = {
     opensInNewTab: "(opens in a new tab)",
   },
   hero: {
-    headline: "GI and cancer surgery in Hisar",
+    headline: "Gastro (GI) and cancer surgery in Hisar",
     support: "Laparoscopic, robotic GI oncosurgery and minimally invasive surgery.",
     name: "Dr. Anoop Singh Khod",
     shortName: "Dr. A. S. Khod",
@@ -51,7 +51,8 @@ export const en = {
   },
   figures: {
     label: "Key figures",
-    experienceLabel: "years of surgical experience",
+    experience: "10+",
+    experienceLabel: "years clinical experience",
     surgeries: "1100+",
     surgeriesLabel: "surgeries performed",
     publications: "6",
@@ -255,7 +256,7 @@ export const hi: Dictionary = {
     opensInNewTab: "(नए टैब में खुलता है)",
   },
   hero: {
-    headline: "हिसार में जीआई और कैंसर सर्जरी",
+    headline: "हिसार में गैस्ट्रो (जीआई) और कैंसर सर्जरी",
     support: "लैप्रोस्कोपिक, रोबोटिक जीआई ऑन्कोसर्जरी और न्यूनतम इनवेसिव सर्जरी।",
     name: "डॉ. अनूप सिंह खोड",
     shortName: "डॉ. ए. एस. खोड",
@@ -265,7 +266,8 @@ export const hi: Dictionary = {
   },
   figures: {
     label: "मुख्य आँकड़े",
-    experienceLabel: "वर्षों का सर्जिकल अनुभव",
+    experience: "10+",
+    experienceLabel: "वर्षों का क्लिनिकल अनुभव",
     surgeries: "1100+",
     surgeriesLabel: "सर्जरी की गईं",
     publications: "6",
