@@ -47,12 +47,13 @@
   /* Light box behind the exported anatomical illustration */
   --color-plate: #ffffff;
 
-  --font-sans: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
-  --font-mono: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
-  --font-serif: var(--font-jetbrains-mono), var(--font-noto-devanagari), ui-monospace,
-    SFMono-Regular, Menlo, Consolas, monospace;
+  --font-sans: var(--font-source-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui,
+    sans-serif;
+  --font-serif: var(--font-source-serif), var(--font-noto-devanagari), Georgia,
+    "Times New Roman", serif;
+  /* No monospace family is used on the site; keep the utility mapped to the body face. */
+  --font-mono: var(--font-source-sans), var(--font-noto-devanagari), ui-sans-serif, system-ui,
+    sans-serif;
 
   --text-xs: 0.8125rem;
   --text-xs--line-height: 1.5;
@@ -146,10 +147,10 @@
   h2,
   h3,
   h4 {
-    font-family: var(--font-sans);
+    font-family: var(--font-serif);
     font-weight: 700;
-    letter-spacing: -0.035em;
-    line-height: 1.12;
+    letter-spacing: -0.015em;
+    line-height: 1.15;
     text-wrap: balance;
   }
 
@@ -277,6 +278,45 @@
   transform-box: fill-box;
   transform-origin: center;
   animation: gi-target-ring 1.5s ease-out infinite;
+}
+
+/* Organ diagram: "Tap an organ" cue — touch ripples and a pressing finger. */
+@keyframes gi-tap-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.55;
+  }
+  70%,
+  100% {
+    transform: scale(2.15);
+    opacity: 0;
+  }
+}
+
+.gi-tap-ring {
+  animation: gi-tap-ring 2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.gi-tap-ring--late {
+  animation-delay: 1s;
+}
+
+@keyframes gi-tap-finger {
+  0%,
+  40%,
+  100% {
+    transform: translateY(-2px) scale(1);
+  }
+  52% {
+    transform: translateY(2.5px) scale(0.92);
+  }
+  66% {
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+.gi-tap-finger {
+  animation: gi-tap-finger 1.7s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

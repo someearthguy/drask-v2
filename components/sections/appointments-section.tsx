@@ -19,7 +19,7 @@ export function AppointmentsSection({
     <section id="appointments" className="scroll-mt-24 border-b border-border bg-background">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="text-balance text-3xl font-bold tracking-[-0.04em] text-foreground md:text-4xl">
+          <h2 className="text-balance text-3xl font-bold tracking-[-0.022em] text-foreground md:text-4xl">
             {t.appointments.heading}
           </h2>
           <p className="mt-3 text-pretty text-lg text-muted-foreground">

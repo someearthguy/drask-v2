@@ -12,10 +12,10 @@ export const hospital = {
     { display: "+91 7206323463", href: "tel:+917206323463" },
     { display: "+91 9896445140", href: "tel:+919896445140" },
   ],
+  // Pin coordinates resolved from the shared Ravindra Hospital Google Maps link.
   mapEmbedUrl:
-    "https://www.google.com/maps?q=Ravindra+Hospital%2C+Jindal+Road%2C+New+Model+Town%2C+Hisar%2C+Haryana+125005&output=embed",
-  directionsUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=Ravindra+Hospital%2C+Jindal+Road%2C+New+Model+Town%2C+Hisar%2C+Haryana+125005",
+    "https://www.google.com/maps?q=29.133152,75.7458993&z=17&hl=en&output=embed",
+  directionsUrl: "https://maps.app.goo.gl/xj1e18jCeKDHSRWX9",
 }
 
 export const education = [

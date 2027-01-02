@@ -14,7 +14,7 @@ export function AboutSection({ t }: { t: Dictionary }) {
   return (
     <section id="about" className="scroll-mt-24 border-b border-border bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
-        <h2 className="text-balance text-center text-3xl font-bold tracking-[-0.04em] text-foreground md:text-4xl">
+        <h2 className="text-balance text-center text-3xl font-bold tracking-[-0.022em] text-foreground md:text-4xl">
           {t.about.heading}
         </h2>
 

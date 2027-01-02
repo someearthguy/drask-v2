@@ -94,7 +94,7 @@ export async function ReviewsSection({
             </p>
             <h2
               id="reviews-heading"
-              className="mt-3 text-balance text-3xl font-bold tracking-[-0.04em] text-panel-foreground md:text-4xl"
+              className="mt-3 text-balance text-3xl font-bold tracking-[-0.022em] text-panel-foreground md:text-4xl"
             >
               {t.reviews.heading}
             </h2>
@@ -105,7 +105,7 @@ export async function ReviewsSection({
 
           {data.rating !== null ? (
             <div className="flex shrink-0 items-center gap-4">
-              <p className="text-5xl font-bold tracking-[-0.04em] text-accent-soft">
+              <p className="text-5xl font-bold tracking-[-0.022em] text-accent-soft">
                 {data.rating.toFixed(1)}
               </p>
               <div>

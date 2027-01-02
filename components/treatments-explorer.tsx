@@ -106,7 +106,7 @@ function OrganDetail({
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
-          <h4 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          <h4 className="font-sans text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {labels.conditionsHeading}
           </h4>
           <ul className="mt-3 flex flex-col gap-2">
@@ -127,7 +127,7 @@ function OrganDetail({
         </div>
 
         <div>
-          <h4 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          <h4 className="font-sans text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {labels.proceduresHeading}
           </h4>
           <ul className="mt-3 flex flex-col gap-2">
@@ -215,6 +215,8 @@ export function TreatmentsExplorer({
   const [selectedId, setSelectedId] = useState<OrganId>(organOrder[0] ?? "liver")
   const [hoveredId, setHoveredId] = useState<OrganId | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
+  // The animated "Tap an organ" hint stays until the visitor interacts once.
+  const [cueDismissed, setCueDismissed] = useState(false)
 
   // Guided tour: until the visitor interacts, focus walks through every organ so the
   // diagram demonstrates its own interactivity, including on touch screens.
@@ -295,6 +297,7 @@ export function TreatmentsExplorer({
     const target = event?.target
     if (target instanceof Element && target.closest("[data-tour-toggle]")) return
     if (tourEnabled) setTourEnabled(false)
+    setCueDismissed(true)
   }
 
   const toggleTour = () => {
@@ -314,6 +317,7 @@ export function TreatmentsExplorer({
 
   const select = (id: OrganId) => {
     setTourEnabled(false)
+    setCueDismissed(true)
     setSelectedId(id)
     setHoveredId(null)
     // Choosing an organ that the current filter hides means the visitor wants to see it.
@@ -325,7 +329,10 @@ export function TreatmentsExplorer({
   }
 
   const hover = (id: OrganId | null) => {
-    if (id !== null) setTourEnabled(false)
+    if (id !== null) {
+      setTourEnabled(false)
+      setCueDismissed(true)
+    }
     setHoveredId(id)
   }
 
@@ -355,6 +362,7 @@ export function TreatmentsExplorer({
               matchedIds={matchedSet}
               isFiltered={isFiltered}
               tourActive={tourActive}
+              showTapCue={!cueDismissed && !isFiltered}
               reducedMotion={reducedMotion}
               labels={labels}
               controlsId={controlsId}
@@ -464,7 +472,7 @@ export function TreatmentsExplorer({
           <div className="mx-auto max-w-2xl text-center">
             <h3
               id={`${OTHER_ID}-heading`}
-              className="text-balance text-2xl font-bold tracking-[-0.03em] text-foreground"
+              className="text-balance text-2xl font-bold tracking-[-0.018em] text-foreground"
             >
               {labels.otherHeading}
             </h3>

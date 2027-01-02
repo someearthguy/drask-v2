@@ -1,5 +1,7 @@
 "use client"
 
+import { ChevronLeft, ChevronRight } from "lucide-react"
+
 import { DIAGRAM_VIEW, GastroDiagramCanvas } from "@/components/gastro-diagram-canvas"
 import {
   ORGAN_ACCENTS,
@@ -50,6 +52,8 @@ type OrganDiagramProps = {
   isFiltered: boolean
   /** True while the guided tour is moving the focus from organ to organ. */
   tourActive: boolean
+  /** Shows the animated "Tap an organ" hint until the visitor interacts. */
+  showTapCue: boolean
   reducedMotion: boolean
   labels: Dictionary["treatments"]
   /** Id of the panel the label buttons control, so assistive tech links them. */
@@ -68,6 +72,7 @@ export function OrganDiagram({
   matchedIds,
   isFiltered,
   tourActive,
+  showTapCue,
   reducedMotion,
   labels,
   controlsId,
@@ -79,9 +84,9 @@ export function OrganDiagram({
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-[25rem]",
+        "relative mx-auto w-full max-w-[26rem]",
         // Column reserved on each side for the organ buttons.
-        "[--rail:clamp(92px,26vw,115px)]",
+        "[--rail:clamp(102px,27vw,122px)]",
       )}
     >
       <div className="relative mx-auto w-[calc(100%-2*var(--rail))]">
@@ -98,6 +103,29 @@ export function OrganDiagram({
             onSelect={onSelect}
             onHover={onHover}
           />
+
+          {showTapCue ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[52%] left-1/2 z-20 flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-2.5"
+            >
+              <span className="relative grid size-14 place-items-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/35 ring-1 ring-primary-foreground/30">
+                <span className="gi-tap-ring absolute inset-0 rounded-full border-2 border-primary" />
+                <span className="gi-tap-ring gi-tap-ring--late absolute inset-0 rounded-full border-2 border-primary" />
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  aria-hidden="true"
+                  className="gi-tap-finger relative size-7"
+                >
+                  <path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74Zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38Z" />
+                </svg>
+              </span>
+              <span className="rounded-full border border-primary/25 bg-card/95 px-3 py-1 text-sm font-semibold whitespace-nowrap text-foreground shadow-md backdrop-blur-sm">
+                {labels.tapCue}
+              </span>
+            </div>
+          ) : null}
 
           <svg
             aria-hidden="true"
@@ -204,22 +232,32 @@ export function OrganDiagram({
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "size-1.5 shrink-0 rounded-full transition-transform duration-200",
-                    isActive && "scale-125",
+                    "size-2 shrink-0 rounded-full transition-transform duration-200",
+                    isPreviewed && "scale-110",
                   )}
                   style={{
                     backgroundColor: accent,
-                    boxShadow: isSelected
-                      ? "0 0 0 2px color-mix(in srgb, var(--color-primary-foreground) 65%, transparent)"
-                      : "0 0 0 2px color-mix(in srgb, var(--color-plate) 75%, transparent)",
+                    boxShadow: isPreviewed
+                      ? "0 0 0 2px color-mix(in srgb, var(--color-primary-foreground) 70%, transparent)"
+                      : "0 0 0 2px color-mix(in srgb, var(--color-card) 92%, transparent)",
                   }}
                 />
+              )
+
+              const chevronClass =
+                "size-3 shrink-0 opacity-65 transition-transform duration-200 md:size-3.5"
+
+              const chevron = isLeft ? (
+                <ChevronLeft aria-hidden="true" className={chevronClass} />
+              ) : (
+                <ChevronRight aria-hidden="true" className={chevronClass} />
               )
 
               return (
                 <button
                   key={id}
                   type="button"
+                  lang={locale}
                   aria-pressed={isSelected}
                   aria-controls={controlsId}
                   onClick={() => onSelect(id)}
@@ -235,13 +273,13 @@ export function OrganDiagram({
                   }}
                   style={{ top: rowPercent(callout.row) }}
                   className={cn(
-                    "pointer-events-auto absolute flex min-h-11 w-[var(--rail)] -translate-y-1/2 cursor-pointer touch-manipulation items-center gap-1 overflow-hidden rounded-full border px-1 py-1 text-left text-[clamp(11px,3.15vw,12.5px)] leading-[1.2] font-semibold tracking-[-0.015em] transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.97] max-[359px]:min-h-9 md:gap-1.5 md:px-2 md:text-[13px]",
-                    isLeft ? "right-full justify-end" : "left-full justify-start",
+                    "pointer-events-auto absolute flex h-11 w-[var(--rail)] -translate-y-1/2 cursor-pointer touch-manipulation items-center gap-1 overflow-hidden rounded-full border px-1 text-[clamp(12px,3.05vw,13.5px)] leading-[1.15] font-semibold tracking-[-0.01em] hyphens-auto transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-200 select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary active:scale-[0.95] active:border-primary active:bg-primary active:text-primary-foreground md:px-2 md:text-[14px]",
+                    isLeft ? "right-full" : "left-full",
                     isPreviewed
-                      ? "border-primary bg-primary text-primary-foreground shadow-md shadow-primary/25"
+                      ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/30"
                       : isActive
-                        ? "border-primary bg-surface text-primary shadow-sm"
-                        : "border-border bg-surface text-foreground/90 shadow-2xs hover:border-primary hover:text-primary",
+                        ? "border-primary bg-surface text-primary shadow-md shadow-primary/15 ring-2 ring-primary/25"
+                        : "border-border bg-card text-foreground shadow-sm hover:border-primary/70 hover:bg-surface hover:text-primary hover:shadow-md",
                     !isMatched && !isActive && "opacity-40",
                     "[@media(prefers-reduced-motion:reduce)]:transition-none",
                     isTourFocus && "gi-tour-sheen",
@@ -249,13 +287,15 @@ export function OrganDiagram({
                 >
                   {isLeft ? (
                     <>
-                      <span className="min-w-0 text-right text-balance">{name}</span>
+                      {chevron}
+                      <span className="min-w-0 flex-1 text-right">{name}</span>
                       {dot}
                     </>
                   ) : (
                     <>
                       {dot}
-                      <span className="min-w-0 text-left text-balance">{name}</span>
+                      <span className="min-w-0 flex-1 text-left">{name}</span>
+                      {chevron}
                     </>
                   )}
                 </button>

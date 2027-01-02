@@ -23,7 +23,7 @@ export function FiguresSection({ t, contact }: { t: Dictionary; contact: PublicC
               <dt className="text-sm leading-snug text-muted-foreground md:text-base">
                 {figure.label}
               </dt>
-              <dd className="text-2xl leading-tight font-bold tracking-[-0.04em] text-primary md:text-4xl">
+              <dd className="text-2xl leading-tight font-bold tracking-[-0.02em] text-primary md:text-4xl">
                 {figure.value}
               </dd>
             </div>

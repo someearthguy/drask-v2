@@ -24,7 +24,7 @@ export function SiteFooter({ t, contact }: { t: Dictionary; contact: PublicConta
         <div className="grid gap-8 md:grid-cols-[1.6fr_0.85fr_1.15fr] md:gap-10">
           <div>
             <SiteLogo className="size-11 rounded-2xl md:size-12" />
-            <p className="mt-4 text-xl font-bold leading-tight tracking-[-0.03em] text-panel-foreground md:text-2xl">
+            <p className="mt-4 text-xl font-bold leading-tight tracking-[-0.018em] text-panel-foreground md:text-2xl">
               {t.hero.name}
             </p>
             <p className="mt-2 hidden text-base text-panel-foreground/80 md:block">

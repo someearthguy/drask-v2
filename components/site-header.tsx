@@ -60,7 +60,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </a>

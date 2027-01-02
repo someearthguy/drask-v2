@@ -93,6 +93,23 @@ export function GastroDiagramCanvas({
     if (svg) {
       svg.setAttribute("role", "img")
       svg.setAttribute("aria-label", label)
+
+      // Organs swell and shift when focused. Clipping the whole organ stack to the body
+      // silhouette keeps each one inside the torso edge instead of spilling past the skin.
+      if (!svg.querySelector("[data-organ-clip]")) {
+        const clipGroup = document.createElementNS(svg.namespaceURI ?? "http://www.w3.org/2000/svg", "g")
+        clipGroup.setAttribute("data-organ-clip", "")
+        clipGroup.setAttribute("clip-path", `url(#${hostId}-body-clip)`)
+        const organGroups = Array.from(svg.children).filter(
+          (child): child is SVGGElement =>
+            child.tagName.toLowerCase() === "g" && child.hasAttribute("data-organ"),
+        )
+        const first = organGroups[0]
+        if (first?.parentNode) {
+          first.parentNode.insertBefore(clipGroup, first)
+          organGroups.forEach((group) => clipGroup.appendChild(group))
+        }
+      }
     }
 
     host.querySelectorAll<SVGElement>("[data-organ]").forEach((node) => {

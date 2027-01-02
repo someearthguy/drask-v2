@@ -41,7 +41,7 @@ export function SocialFollowSection({ t, social }: { t: Dictionary; social: Soci
         <div>
           <h2
             id="follow-heading"
-            className="text-2xl font-bold tracking-[-0.03em] text-panel-foreground md:text-3xl"
+            className="text-2xl font-bold tracking-[-0.018em] text-panel-foreground md:text-3xl"
           >
             {t.follow.heading}
           </h2>
