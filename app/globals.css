@@ -220,6 +220,65 @@
   outline-color: var(--color-panel-foreground);
 }
 
+/* Organ diagram: guided-tour sheen on the focused label button. */
+@keyframes gi-tour-sheen {
+  0% {
+    transform: translateX(-180%) skewX(-18deg);
+  }
+  60%,
+  100% {
+    transform: translateX(420%) skewX(-18deg);
+  }
+}
+
+.gi-tour-sheen::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  bottom: -40%;
+  left: 0;
+  width: 40%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--color-primary-foreground) 42%, transparent),
+    transparent
+  );
+  transform: translateX(-180%) skewX(-18deg);
+  animation: gi-tour-sheen 1.7s cubic-bezier(0.5, 0, 0.4, 1) infinite;
+  pointer-events: none;
+}
+
+/* Organ diagram: flowing leader line from the focused button to its organ. */
+@keyframes gi-leader-flow {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.gi-leader-flow {
+  stroke-dasharray: 2.5 6.5;
+  animation: gi-leader-flow 0.8s linear infinite;
+}
+
+/* Organ diagram: ripple on the point where the focused leader lands. */
+@keyframes gi-target-ring {
+  0% {
+    transform: scale(0.55);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
+.gi-target-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: gi-target-ring 1.5s ease-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
