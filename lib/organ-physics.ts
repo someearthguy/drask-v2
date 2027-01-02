@@ -248,7 +248,6 @@ export class OrganPhysicsEngine {
   private readonly herniaGroup: SVGGElement | null
   private readonly herniaLabels: SVGGElement | null
   private readonly herniaZones: HerniaZone[] = []
-  private readonly torsoEl: SVGGElement | null
 
   private focus: OrganId | null = null
   private hovered: OrganId | null = null
@@ -260,10 +259,6 @@ export class OrganPhysicsEngine {
   private herniaVScale = 0
   private herniaOp = 1
   private herniaVOp = 0
-
-  /** Spring-driven give of the torso skin while an organ holds the focus. */
-  private torsoBulge = 0
-  private torsoVBulge = 0
 
   private rafId: number | null = null
   private lastTime = 0
@@ -293,7 +288,6 @@ export class OrganPhysicsEngine {
 
     this.herniaGroup = find("organ-hernia")
     this.herniaLabels = find("hernia-labels")
-    this.torsoEl = find("layer-torso")
 
     if (this.herniaGroup) {
       const zones = Array.from(this.herniaGroup.children).filter(
@@ -635,27 +629,6 @@ export class OrganPhysicsEngine {
         zone.el.setAttribute("transform", zone.base ? `${zone.base} ${scaleTf}` : scaleTf)
       }
     }
-
-    if (this.torsoEl) {
-      // The skin breathes with the organs and gives a little room when one of them is lit.
-      const breath =
-        this.config.breathing && !this.reducedMotion
-          ? Math.sin(this.elapsed * 0.24 * Math.PI * 2)
-          : 0
-      const bulge = this.torsoBulge
-      const focused = this.hovered ?? this.focus
-      const focusDef =
-        focused && focused !== "hernia" ? this.layers[focused as LayerKey] : undefined
-      const shiftX = focusDef ? clamp((290 - focusDef.cx) * 0.06, -2.5, 2.5) * bulge : 0
-      const shiftY = focusDef ? clamp((430 - focusDef.cy) * 0.04, -2, 2) * bulge : 0
-      const sx = 1 + breath * 0.0016 + bulge * 0.006
-      const sy = 1 + breath * 0.0034 + bulge * 0.0045
-      const cy = 430 + shiftY + breath * 0.5
-      this.torsoEl.setAttribute(
-        "transform",
-        `translate(${(290 + shiftX).toFixed(2)} ${cy.toFixed(2)}) scale(${sx.toFixed(4)} ${sy.toFixed(4)}) translate(-290 -430)`,
-      )
-    }
   }
 
   private tick = (now: number) => {
@@ -668,7 +641,6 @@ export class OrganPhysicsEngine {
 
     const primary = this.computeTargets()
     const herniaTarget = this.herniaTarget(primary)
-    const torsoTarget = primary && primary !== "hernia" ? 1 : 0
 
     if (this.reducedMotion) {
       for (const key of this.keys) {
@@ -693,8 +665,6 @@ export class OrganPhysicsEngine {
       this.herniaVScale = 0
       this.herniaOp = herniaTarget.op
       this.herniaVOp = 0
-      this.torsoBulge = torsoTarget
-      this.torsoVBulge = 0
       for (const zone of this.herniaZones) {
         zone.s = herniaTarget.scale
         zone.vs = 0
@@ -763,21 +733,6 @@ export class OrganPhysicsEngine {
         moving = true
       }
     }
-    ;[this.torsoBulge, this.torsoVBulge] = stepSpring(
-      this.torsoBulge,
-      this.torsoVBulge,
-      torsoTarget,
-      stiffness * 0.7,
-      damping * 1.1,
-      dt,
-    )
-    if (
-      !moving &&
-      (Math.abs(this.torsoVBulge) > 0.0004 || Math.abs(torsoTarget - this.torsoBulge) > 0.0004)
-    ) {
-      moving = true
-    }
-
     this.applyDOM()
 
     if (moving) {

@@ -28,7 +28,7 @@ const COMPACT_QUERY = "(max-width: 1023px)"
 const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
 
 /** How long the guided tour rests on each organ before moving to the next. */
-const TOUR_STEP_MS = 3200
+const TOUR_STEP_MS = 2300
 
 const DETAIL_ID = "treatments-detail"
 const SHEET_ID = "treatments-sheet"
@@ -361,6 +361,7 @@ export function TreatmentsExplorer({
               hoveredId={hoveredId}
               matchedIds={matchedSet}
               isFiltered={isFiltered}
+              compact={isCompact}
               tourActive={tourActive}
               showTapCue={!cueDismissed && !isFiltered}
               reducedMotion={reducedMotion}
@@ -395,7 +396,7 @@ export function TreatmentsExplorer({
         </div>
 
         <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4">
-          <div className="order-first flex flex-col gap-4 lg:order-none">
+          <div className="flex flex-col gap-4">
             <div className="relative w-full">
               <Search
                 aria-hidden="true"

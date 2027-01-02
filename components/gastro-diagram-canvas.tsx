@@ -16,11 +16,11 @@ import { cn } from "@/lib/utils"
 const ORGAN_ID_SET = new Set<string>(ORGAN_ORDER)
 
 /**
- * The exported illustration carries wide empty margins (the figure spans x 178–402 of a
- * 580-wide canvas, and the torso fades out towards y 800). Cropping to the figure lets
- * the organ labels sit right beside the anatomy without shrinking it.
+ * The exported illustration carries wide empty margins. The figure, arms included, spans
+ * x 98–482 of a 580-wide canvas and fades out towards y 800, so cropping to those bounds
+ * keeps the whole body in frame while trimming the dead space around it.
  */
-export const DIAGRAM_VIEW = { x: 166, y: 8, width: 248, height: 792 } as const
+export const DIAGRAM_VIEW = { x: 82, y: 8, width: 416, height: 792 } as const
 
 const CROPPED_VIEW_BOX = `${DIAGRAM_VIEW.x} ${DIAGRAM_VIEW.y} ${DIAGRAM_VIEW.width} ${DIAGRAM_VIEW.height}`
 
@@ -93,23 +93,6 @@ export function GastroDiagramCanvas({
     if (svg) {
       svg.setAttribute("role", "img")
       svg.setAttribute("aria-label", label)
-
-      // Organs swell and shift when focused. Clipping the whole organ stack to the body
-      // silhouette keeps each one inside the torso edge instead of spilling past the skin.
-      if (!svg.querySelector("[data-organ-clip]")) {
-        const clipGroup = document.createElementNS(svg.namespaceURI ?? "http://www.w3.org/2000/svg", "g")
-        clipGroup.setAttribute("data-organ-clip", "")
-        clipGroup.setAttribute("clip-path", `url(#${hostId}-body-clip)`)
-        const organGroups = Array.from(svg.children).filter(
-          (child): child is SVGGElement =>
-            child.tagName.toLowerCase() === "g" && child.hasAttribute("data-organ"),
-        )
-        const first = organGroups[0]
-        if (first?.parentNode) {
-          first.parentNode.insertBefore(clipGroup, first)
-          organGroups.forEach((group) => clipGroup.appendChild(group))
-        }
-      }
     }
 
     host.querySelectorAll<SVGElement>("[data-organ]").forEach((node) => {
