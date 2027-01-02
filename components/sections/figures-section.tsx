@@ -14,11 +14,11 @@ export function FiguresSection({ t, contact }: { t: Dictionary; contact: PublicC
   return (
     <section aria-label={t.figures.label} className="border-b border-border bg-surface">
       <div className="mx-auto max-w-6xl px-5 py-6 md:px-8 md:py-8">
-        <dl className="grid grid-flow-col auto-cols-fr gap-4 sm:gap-0 sm:divide-x sm:divide-border">
+        <dl className="mx-auto grid max-w-3xl grid-cols-3 sm:divide-x sm:divide-border">
           {figures.map((figure) => (
             <div
               key={figure.label}
-              className="flex flex-col gap-1 sm:px-6 sm:first:pl-0 sm:last:pr-0"
+              className="flex flex-col items-center gap-1 px-3 text-center sm:px-6"
             >
               <dt className="order-2 text-pretty text-sm leading-snug text-muted-foreground md:text-base">
                 {figure.label}

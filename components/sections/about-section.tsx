@@ -19,20 +19,21 @@ export function AboutSection({ t }: { t: Dictionary }) {
         </h2>
 
         <div className="mt-10 grid gap-12 md:mt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div>
-            <div className="flex max-w-2xl flex-col gap-4">
+          <div className="flex flex-col">
+            <div
+              id={moreId}
+              className="flex max-w-2xl flex-1 flex-col gap-4 lg:justify-between"
+            >
               <p className="text-pretty text-lg text-foreground">{lead}</p>
 
-              <div
-                id={moreId}
-                className={`${expanded ? "flex" : "hidden md:flex"} flex-col gap-4`}
-              >
-                {rest.map((paragraph, index) => (
-                  <p key={index} className="text-pretty text-lg text-foreground">
-                    {paragraph}
-                  </p>
-                ))}
-              </div>
+              {rest.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className={`text-pretty text-lg text-foreground ${expanded ? "" : "hidden md:block"}`}
+                >
+                  {paragraph}
+                </p>
+              ))}
             </div>
 
             {rest.length > 0 ? (
