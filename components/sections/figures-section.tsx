@@ -18,12 +18,12 @@ export function FiguresSection({ t, contact }: { t: Dictionary; contact: PublicC
           {figures.map((figure) => (
             <div
               key={figure.label}
-              className="flex flex-col-reverse gap-1 sm:px-6 sm:first:pl-0 sm:last:pr-0"
+              className="flex flex-col gap-1 sm:px-6 sm:first:pl-0 sm:last:pr-0"
             >
-              <dt className="text-sm leading-snug text-muted-foreground md:text-base">
+              <dt className="order-2 text-pretty text-sm leading-snug text-muted-foreground md:text-base">
                 {figure.label}
               </dt>
-              <dd className="text-2xl leading-tight font-bold tracking-[-0.02em] text-primary md:text-4xl">
+              <dd className="order-1 text-2xl leading-tight font-bold tracking-[-0.02em] text-primary md:text-4xl">
                 {figure.value}
               </dd>
             </div>

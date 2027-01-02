@@ -12,9 +12,9 @@ export const hospital = {
     { display: "+91 7206323463", href: "tel:+917206323463" },
     { display: "+91 9896445140", href: "tel:+919896445140" },
   ],
-  // Pin coordinates resolved from the shared Ravindra Hospital Google Maps link.
+  // Name query resolves to the doctor's Google Business listing, so the map shows the place pin.
   mapEmbedUrl:
-    "https://www.google.com/maps?q=29.133152,75.7458993&z=17&hl=en&output=embed",
+    "https://www.google.com/maps?q=Dr.+Anoop+Singh+Khod+-+Best+gastrosurgeon+in+Hisar,+Best+GI+oncosurgeon+in+Hisar&z=17&hl=en&output=embed",
   directionsUrl: "https://maps.app.goo.gl/xj1e18jCeKDHSRWX9",
 }
 

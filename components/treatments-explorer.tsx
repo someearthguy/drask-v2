@@ -415,7 +415,7 @@ export function TreatmentsExplorer({
             <div
               role="group"
               aria-label={labels.filterLabel}
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-nowrap items-center gap-2"
             >
               <FilterPill pressed={!cancerOnly} onClick={() => setCancerOnly(false)}>
                 {labels.filterAll}
@@ -556,7 +556,7 @@ function FilterPill({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
+        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4",
         pressed
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-background text-foreground hover:border-primary hover:text-primary",
