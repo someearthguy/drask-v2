@@ -1,5 +1,8 @@
 "use client"
 
+import type { CSSProperties } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+
 import { DIAGRAM_VIEW, GastroDiagramCanvas } from "@/components/gastro-diagram-canvas"
 import {
   ORGAN_ACCENTS,
@@ -25,15 +28,22 @@ type Callout = {
  * any label length and in either language.
  */
 const CALLOUTS: Record<OrganId, Callout> = {
-  esophagus: { side: "left", row: 180, target: { x: 288, y: 189 } },
-  liver: { side: "left", row: 346, target: { x: 214, y: 372 } },
+  esophagus: { side: "left", row: 176, target: { x: 288, y: 189 } },
+  liver: { side: "left", row: 340, target: { x: 214, y: 372 } },
   gallbladder: { side: "left", row: 470, target: { x: 250, y: 450 } },
-  colon: { side: "left", row: 636, target: { x: 207, y: 572 } },
-  stomach: { side: "right", row: 322, target: { x: 370, y: 360 } },
-  pancreas: { side: "right", row: 452, target: { x: 355, y: 440 } },
+  colon: { side: "left", row: 644, target: { x: 207, y: 572 } },
+  stomach: { side: "right", row: 314, target: { x: 370, y: 360 } },
+  pancreas: { side: "right", row: 446, target: { x: 355, y: 440 } },
   "small-intestine": { side: "right", row: 578, target: { x: 290, y: 580 } },
-  hernia: { side: "right", row: 700, target: { x: 342, y: 620 } },
+  hernia: { side: "right", row: 702, target: { x: 342, y: 620 } },
 }
+
+/**
+ * On narrow screens the labels sit on top of the outer edges of the illustration so the
+ * figure can use the full card width. Leaders start just inside the overlay buttons, so
+ * their first few units stay tucked under the button instead of leaving a gap.
+ */
+const OVERLAY_LEADER_X: Record<Side, number> = { left: 190, right: 390 }
 
 function rowPercent(row: number): string {
   return `${((row - DIAGRAM_VIEW.y) / DIAGRAM_VIEW.height) * 100}%`
@@ -48,6 +58,13 @@ type OrganDiagramProps = {
   hoveredId: OrganId | null
   matchedIds: Set<OrganId>
   isFiltered: boolean
+  /** Below lg the figure fills the card and the label buttons overlay its edges. */
+  compact: boolean
+  /** True while the guided tour is moving the focus from organ to organ. */
+  tourActive: boolean
+  /** Shows the animated "Tap an organ" hint until the visitor interacts. */
+  showTapCue: boolean
+  reducedMotion: boolean
   labels: Dictionary["treatments"]
   /** Id of the panel the label buttons control, so assistive tech links them. */
   controlsId?: string
@@ -64,6 +81,10 @@ export function OrganDiagram({
   hoveredId,
   matchedIds,
   isFiltered,
+  compact,
+  tourActive,
+  showTapCue,
+  reducedMotion,
   labels,
   controlsId,
   onSelect,
@@ -74,12 +95,15 @@ export function OrganDiagram({
   return (
     <div
       className={cn(
-        "relative mx-auto w-full max-w-[30rem]",
-        // Column reserved on each side for the organ labels.
-        "[--rail:clamp(72px,17.5vw,104px)]",
+        "relative mx-auto w-full",
+        // Column width: the figure fills the card while compact, and leaves room for the
+        // label columns beside it on wider screens.
+        compact
+          ? "max-w-[27rem] [--rail:clamp(104px,24vw,112px)]"
+          : "max-w-[32rem] [--rail:112px]",
       )}
     >
-      <div className="relative mx-auto w-[calc(100%-2*var(--rail))]">
+      <div className={cn("relative mx-auto", compact ? "w-full" : "w-[calc(100%-2*var(--rail))]")}>
         <div className="relative w-full" style={{ aspectRatio: `${DIAGRAM_VIEW.width} / ${DIAGRAM_VIEW.height}` }}>
           <GastroDiagramCanvas
             svgMarkup={svgMarkup}
@@ -87,20 +111,51 @@ export function OrganDiagram({
             hoveredId={hoveredId}
             matchedIds={matchedIds}
             isFiltered={isFiltered}
+            reducedMotion={reducedMotion}
             label={labels.diagramLabel}
             className="absolute inset-0"
             onSelect={onSelect}
             onHover={onHover}
           />
 
+          {showTapCue ? (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute top-[52%] left-1/2 z-20 -translate-x-1/2 -translate-y-1/2"
+            >
+              <div className="gi-tap-float flex flex-col items-center gap-3">
+                <span className="gi-tap-beat relative grid size-16 place-items-center rounded-full bg-primary text-primary-foreground shadow-2xl shadow-primary/60 ring-4 ring-primary-foreground/40">
+                  <span className="gi-tap-ring absolute inset-0 rounded-full border-[3px] border-primary" />
+                  <span className="gi-tap-ring gi-tap-ring--late absolute inset-0 rounded-full border-[3px] border-primary" />
+                  <span className="gi-tap-ring gi-tap-ring--later absolute inset-0 rounded-full border-[3px] border-accent" />
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="gi-tap-finger relative size-8"
+                  >
+                    <path d="M9 11.24V7.5C9 6.12 10.12 5 11.5 5S14 6.12 14 7.5v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74Zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38Z" />
+                  </svg>
+                </span>
+                <span className="gi-tap-label rounded-full border-2 border-primary-foreground/50 bg-primary px-4 py-1.5 text-sm font-bold whitespace-nowrap text-primary-foreground shadow-xl shadow-primary/40">
+                  {labels.tapCue}
+                </span>
+              </div>
+            </div>
+          ) : null}
+
           <svg
             aria-hidden="true"
             viewBox={`${DIAGRAM_VIEW.x} ${DIAGRAM_VIEW.y} ${DIAGRAM_VIEW.width} ${DIAGRAM_VIEW.height}`}
-            className="pointer-events-none absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
           >
             {callouts.map((id) => {
               const callout = CALLOUTS[id]
-              const x1 = callout.side === "left" ? DIAGRAM_VIEW.x : DIAGRAM_VIEW.x + DIAGRAM_VIEW.width
+              const x1 = compact
+                ? OVERLAY_LEADER_X[callout.side]
+                : callout.side === "left"
+                  ? DIAGRAM_VIEW.x
+                  : DIAGRAM_VIEW.x + DIAGRAM_VIEW.width
               const { x: x2, y: y2 } = callout.target
               const isSelected = selectedId === id
               const isHovered = hoveredId === id
@@ -112,16 +167,16 @@ export function OrganDiagram({
                 <g
                   key={id}
                   className={cn(
-                    "transition-opacity duration-150",
-                    !isMatched && !isActive && "opacity-35",
+                    "transition-opacity duration-200",
+                    !isMatched && !isActive && "opacity-30",
                   )}
                 >
                   <path
                     d={d}
                     fill="none"
                     stroke="var(--color-plate)"
-                    strokeOpacity={0.9}
-                    strokeWidth={3.4}
+                    strokeOpacity={0.92}
+                    strokeWidth={3.8}
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                   />
@@ -129,19 +184,43 @@ export function OrganDiagram({
                     d={d}
                     fill="none"
                     stroke="var(--color-panel)"
-                    strokeOpacity={isActive ? 1 : 0.5}
-                    strokeWidth={isActive ? 1.8 : 1.1}
+                    strokeOpacity={isActive ? 0.55 : 0.4}
+                    strokeWidth={isActive ? 1.7 : 1.1}
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
+                    className="transition-[stroke-width,stroke-opacity] duration-200"
                   />
+                  {isActive ? (
+                    <>
+                      <path
+                        d={d}
+                        fill="none"
+                        stroke="var(--color-panel)"
+                        strokeWidth={2.2}
+                        strokeLinecap="round"
+                        vectorEffect="non-scaling-stroke"
+                        className="gi-leader-flow"
+                      />
+                      <circle
+                        cx={x2}
+                        cy={y2}
+                        r={8}
+                        fill="none"
+                        stroke="var(--color-panel)"
+                        strokeWidth={1.3}
+                        className="gi-target-ring"
+                        vectorEffect="non-scaling-stroke"
+                      />
+                    </>
+                  ) : null}
                   <circle
                     cx={x2}
                     cy={y2}
-                    r={isActive ? 5.5 : 4}
+                    r={isActive ? 5.4 : 4}
                     fill="var(--color-panel)"
                     fillOpacity={isActive ? 1 : 0.6}
                     stroke="var(--color-plate)"
-                    strokeWidth={1.6}
+                    strokeWidth={2}
                   />
                 </g>
               )
@@ -163,57 +242,62 @@ export function OrganDiagram({
               const isHovered = hoveredId === id
               const isActive = isSelected || isHovered
               const isMatched = !isFiltered || matchedIds.has(id)
+              // While another organ is being previewed on hover, the diagram lights that organ,
+              // so the filled button moves with the light and the selection steps back to an outline.
+              const isPreviewed = isHovered || (isSelected && hoveredId === null)
+              const isTourFocus = tourActive && isSelected && hoveredId === null
               const accent = ORGAN_ACCENTS[id]
               const name = organ.label[locale] || organ.name[locale]
-
-              const dot = (
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    "size-2 shrink-0 rounded-full transition-transform duration-150",
-                    isActive && "scale-125",
-                  )}
-                  style={{
-                    backgroundColor: accent,
-                    boxShadow: isSelected ? "0 0 0 3px color-mix(in srgb, var(--color-primary) 22%, transparent)" : undefined,
-                  }}
-                />
-              )
 
               return (
                 <button
                   key={id}
                   type="button"
+                  lang={locale}
                   aria-pressed={isSelected}
                   aria-controls={controlsId}
+                  data-filled={isPreviewed}
                   onClick={() => onSelect(id)}
                   onPointerEnter={(event) => {
                     if (event.pointerType === "mouse") onHover(id)
                   }}
-                  onPointerLeave={() => onHover(hoveredId === id ? null : hoveredId)}
+                  onPointerLeave={(event) => {
+                    if (event.pointerType === "mouse" && hoveredId === id) onHover(null)
+                  }}
                   onFocus={() => onHover(id)}
-                  onBlur={() => onHover(null)}
-                  style={{ top: rowPercent(callout.row) }}
+                  onBlur={() => {
+                    if (hoveredId === id) onHover(null)
+                  }}
+                  style={{ top: rowPercent(callout.row), "--organ-accent": accent } as CSSProperties}
                   className={cn(
-                    "pointer-events-auto absolute flex min-h-11 w-[var(--rail)] -translate-y-1/2 cursor-pointer select-none items-center gap-1.5 py-1 text-xs leading-[1.2] font-semibold underline-offset-4 transition-[color,opacity] duration-150 md:text-[13px]",
-                    isLeft ? "right-full justify-end text-right" : "left-full justify-start text-left",
-                    isSelected
-                      ? "text-primary underline decoration-2"
-                      : isHovered
-                        ? "text-primary underline decoration-1"
-                        : "text-foreground/85 underline decoration-transparent hover:text-primary hover:decoration-primary/50",
+                    "gi-organ-btn pointer-events-auto absolute cursor-pointer touch-manipulation select-none",
+                    compact
+                      ? isLeft
+                        ? "left-0"
+                        : "right-0"
+                      : isLeft
+                        ? "right-full"
+                        : "left-full",
                     !isMatched && !isActive && "opacity-40",
+                    isTourFocus && "gi-tour-sheen",
+                    "[@media(prefers-reduced-motion:reduce)]:transition-none",
                   )}
                 >
                   {isLeft ? (
                     <>
-                      <span className="text-balance">{name}</span>
-                      {dot}
+                      <span aria-hidden="true" className="gi-organ-btn__arrow">
+                        <ChevronRight className="size-3.5" strokeWidth={2.75} />
+                      </span>
+                      <span className="min-w-0 flex-1 text-right break-words">{name}</span>
+                      <span aria-hidden="true" className="gi-organ-btn__bar" />
                     </>
                   ) : (
                     <>
-                      {dot}
-                      <span className="text-balance">{name}</span>
+                      <span aria-hidden="true" className="gi-organ-btn__bar" />
+                      <span className="min-w-0 flex-1 text-left break-words">{name}</span>
+                      <span aria-hidden="true" className="gi-organ-btn__arrow">
+                        <ChevronLeft className="size-3.5" strokeWidth={2.75} />
+                      </span>
                     </>
                   )}
                 </button>

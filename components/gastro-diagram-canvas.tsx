@@ -10,16 +10,17 @@ import {
 } from "react"
 
 import { ORGAN_ORDER, type OrganId } from "@/data/gastro-services"
+import { OrganPhysicsEngine } from "@/lib/organ-physics"
 import { cn } from "@/lib/utils"
 
 const ORGAN_ID_SET = new Set<string>(ORGAN_ORDER)
 
 /**
- * The exported illustration carries wide empty margins (the figure spans x 98–482 of a
- * 580-wide canvas). Cropping to the figure lets the organ labels sit right beside it
- * without shrinking the anatomy.
+ * The exported illustration carries wide empty margins. The figure, arms included, spans
+ * x 98–482 of a 580-wide canvas and fades out towards y 800, so cropping to those bounds
+ * keeps the whole body in frame while trimming the dead space around it.
  */
-export const DIAGRAM_VIEW = { x: 88, y: 8, width: 404, height: 792 } as const
+export const DIAGRAM_VIEW = { x: 82, y: 8, width: 416, height: 792 } as const
 
 const CROPPED_VIEW_BOX = `${DIAGRAM_VIEW.x} ${DIAGRAM_VIEW.y} ${DIAGRAM_VIEW.width} ${DIAGRAM_VIEW.height}`
 
@@ -30,6 +31,7 @@ type GastroDiagramCanvasProps = {
   hoveredId: OrganId | null
   matchedIds: Set<OrganId>
   isFiltered: boolean
+  reducedMotion: boolean
   /** Accessible name for the whole illustration. */
   label: string
   className?: string
@@ -64,6 +66,7 @@ export function GastroDiagramCanvas({
   hoveredId,
   matchedIds,
   isFiltered,
+  reducedMotion,
   label,
   className,
   onSelect,
@@ -72,6 +75,7 @@ export function GastroDiagramCanvas({
   const rawId = useId()
   const hostId = useMemo(() => `gi-${rawId.replace(/[^a-zA-Z0-9_-]/g, "")}`, [rawId])
   const hostRef = useRef<HTMLDivElement>(null)
+  const engineRef = useRef<OrganPhysicsEngine | null>(null)
 
   const svgHtml = useMemo(
     () => (svgMarkup ? { __html: scopeSvgIds(svgMarkup, `${hostId}-`) } : null),
@@ -99,61 +103,61 @@ export function GastroDiagramCanvas({
     })
   }, [svgHtml, label])
 
-  // One scoped stylesheet drives every visual state, including overriding inline opacity
-  // values that the exported SVG carries on its organ groups.
+  // Physics: the focused organ swells, neighbours give way, everything else greys out.
+  useEffect(() => {
+    const host = hostRef.current
+    const svg = host?.querySelector("svg")
+    if (!host || !svg) return
+
+    const engine = new OrganPhysicsEngine(svg, `${hostId}-`)
+    engineRef.current = engine
+
+    const observer = new IntersectionObserver(
+      (entries) => engine.setVisible(entries[0]?.isIntersecting ?? true),
+      { threshold: 0.05 },
+    )
+    observer.observe(host)
+
+    return () => {
+      observer.disconnect()
+      engine.destroy()
+      engineRef.current = null
+    }
+  }, [svgHtml, hostId])
+
+  useEffect(() => {
+    engineRef.current?.setFocus(selectedId)
+  }, [selectedId, svgHtml])
+
+  useEffect(() => {
+    engineRef.current?.setHovered(hoveredId)
+  }, [hoveredId, svgHtml])
+
+  useEffect(() => {
+    engineRef.current?.setReducedMotion(reducedMotion)
+  }, [reducedMotion, svgHtml])
+
+  // The physics engine paints focus, glow and greying itself. What remains here is the
+  // paint transition for those filters, plus the hard "filtered out" state.
   const dynamicCss = useMemo(() => {
     const scope = `[data-gi-host="${hostId}"]`
-    const activeId = hoveredId ?? selectedId
-    const teal = "var(--color-primary)"
-    const glow = (alpha: number) => `color-mix(in srgb, ${teal} ${alpha}%, transparent)`
-
     const rules = [
       `${scope} svg { display: block; width: 100%; height: 100%; user-select: none; }`,
-      `${scope} [data-organ] { cursor: pointer; outline: none; transition: opacity 200ms ease, filter 200ms ease; }`,
-      `@media (prefers-reduced-motion: reduce) { ${scope} [data-organ] { transition: none; } }`,
+      `${scope} [data-organ] { cursor: pointer; outline: none; transition: filter 300ms ease; }`,
     ]
 
     if (isFiltered) {
       ORGAN_ORDER.forEach((id) => {
-        if (!matchedIds.has(id) && id !== activeId) {
+        if (!matchedIds.has(id)) {
           rules.push(
-            `${scope} [data-organ="${id}"] { opacity: 0.18 !important; filter: saturate(0.3) !important; }`,
+            `${scope} [data-organ="${id}"] { opacity: 0.16 !important; filter: grayscale(1) !important; }`,
           )
         }
       })
-    } else if (activeId && activeId !== "hernia") {
-      // The hernia markers are a thin overlay on the abdominal wall, so the organs behind
-      // them stay readable instead of fading out the whole figure.
-      ORGAN_ORDER.forEach((id) => {
-        if (id !== activeId) {
-          rules.push(`${scope} [data-organ="${id}"] { opacity: 0.62 !important; }`)
-        }
-      })
     }
-
-    // Fade the structures that sit in front of the organ being inspected.
-    if (activeId === "pancreas") {
-      rules.push(`${scope} [data-organ="stomach"] { opacity: 0.3 !important; }`)
-    }
-    if (activeId === "gallbladder") {
-      rules.push(`${scope} [data-organ="liver"] { opacity: 0.45 !important; }`)
-    }
-    if (activeId === "small-intestine") {
-      rules.push(`${scope} [data-organ="colon"] { opacity: 0.5 !important; }`)
-    }
-
-    if (hoveredId && hoveredId !== selectedId) {
-      rules.push(
-        `${scope} [data-organ="${hoveredId}"] { opacity: 1 !important; filter: drop-shadow(0 3px 8px ${glow(35)}) !important; }`,
-      )
-    }
-
-    rules.push(
-      `${scope} [data-organ="${selectedId}"] { opacity: 1 !important; filter: drop-shadow(0 0 2px var(--color-plate)) drop-shadow(0 4px 10px ${glow(48)}) !important; }`,
-    )
 
     return rules.join("\n")
-  }, [hostId, hoveredId, selectedId, matchedIds, isFiltered])
+  }, [hostId, matchedIds, isFiltered])
 
   const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (event.pointerType !== "mouse") return

@@ -1,12 +1,13 @@
 "use client"
 
 import { useState } from "react"
-import { Menu, MessageCircle, Phone } from "lucide-react"
+import { Menu, Phone } from "lucide-react"
 
 import { LanguageToggle } from "@/components/language-toggle"
 import { useLocale } from "@/components/locale-provider"
 import { SiteLogo } from "@/components/site-logo"
 import { ThemeToggle } from "@/components/theme-toggle"
+import { WhatsAppIcon } from "@/components/whatsapp-icon"
 import { Button } from "@/components/ui/button"
 import {
   Sheet,
@@ -60,7 +61,7 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
             <a
               key={link.href}
               href={link.href}
-              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 text-[13px] font-medium text-muted-foreground transition-colors hover:text-foreground"
+              className="inline-flex min-h-11 items-center whitespace-nowrap rounded-full px-1.5 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground"
             >
               {link.label}
             </a>
@@ -135,9 +136,9 @@ export function SiteHeader({ contact }: { contact: PublicContact }) {
                     </Button>
                   ) : null}
                   {contact.whatsapp ? (
-                    <Button asChild variant="outline" size="lg">
+                    <Button asChild variant="whatsapp" size="lg">
                       <a {...externalLinkProps(contact.whatsapp.href)}>
-                        <MessageCircle aria-hidden="true" />
+                        <WhatsAppIcon />
                         {t.actions.whatsapp}
                         <span className="sr-only">{t.actions.opensInNewTab}</span>
                       </a>

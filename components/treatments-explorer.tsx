@@ -1,7 +1,7 @@
 "use client"
 
-import { useEffect, useMemo, useState, type ReactNode } from "react"
-import { CalendarCheck, Check, ChevronLeft, ChevronRight, Search, Star, X } from "lucide-react"
+import { useEffect, useMemo, useRef, useState, type ReactNode, type SyntheticEvent } from "react"
+import { CalendarCheck, Check, ChevronLeft, ChevronRight, Pause, Play, Search, Star, X } from "lucide-react"
 
 import { OrganDiagram } from "@/components/organ-diagram"
 import { useLocale } from "@/components/locale-provider"
@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { Drawer, DrawerClose, DrawerContent, DrawerTitle } from "@/components/ui/drawer"
 import {
   ORGAN_ACCENTS,
+  ORGAN_TOUR_ORDER,
   organHasCancer,
   type GastroContent,
   type OrganContent,
@@ -24,6 +25,10 @@ import { cn } from "@/lib/utils"
  * bottom sheet over it instead of sitting further down the page.
  */
 const COMPACT_QUERY = "(max-width: 1023px)"
+const REDUCED_MOTION_QUERY = "(prefers-reduced-motion: reduce)"
+
+/** How long the guided tour rests on each organ before moving to the next. */
+const TOUR_STEP_MS = 2300
 
 const DETAIL_ID = "treatments-detail"
 const SHEET_ID = "treatments-sheet"
@@ -101,7 +106,7 @@ function OrganDetail({
 
       <div className="mt-5 grid gap-5 sm:grid-cols-2">
         <div>
-          <h4 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          <h4 className="font-sans text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {labels.conditionsHeading}
           </h4>
           <ul className="mt-3 flex flex-col gap-2">
@@ -122,7 +127,7 @@ function OrganDetail({
         </div>
 
         <div>
-          <h4 className="text-xs font-semibold tracking-[0.14em] text-primary uppercase">
+          <h4 className="font-sans text-xs font-semibold tracking-[0.14em] text-primary uppercase">
             {labels.proceduresHeading}
           </h4>
           <ul className="mt-3 flex flex-col gap-2">
@@ -210,10 +215,23 @@ export function TreatmentsExplorer({
   const [selectedId, setSelectedId] = useState<OrganId>(organOrder[0] ?? "liver")
   const [hoveredId, setHoveredId] = useState<OrganId | null>(null)
   const [sheetOpen, setSheetOpen] = useState(false)
+  // The animated "Tap an organ" hint stays until the visitor interacts once.
+  const [cueDismissed, setCueDismissed] = useState(false)
+
+  // Guided tour: until the visitor interacts, focus walks through every organ so the
+  // diagram demonstrates its own interactivity, including on touch screens.
+  const [tourEnabled, setTourEnabled] = useState(true)
+  const [tourIndex, setTourIndex] = useState(() =>
+    Math.max(0, ORGAN_TOUR_ORDER.indexOf(organOrder[0] ?? "liver")),
+  )
+  const [diagramInView, setDiagramInView] = useState(false)
+  const diagramCardRef = useRef<HTMLDivElement>(null)
 
   const isCompact = useMediaQuery(COMPACT_QUERY)
+  const reducedMotion = useMediaQuery(REDUCED_MOTION_QUERY)
   const needle = query.trim().toLowerCase()
   const isFiltered = needle.length > 0 || cancerOnly
+  const tourActive = tourEnabled && diagramInView && !reducedMotion && !isFiltered
 
   const matchedOrgans = useMemo(
     () =>
@@ -242,12 +260,64 @@ export function TreatmentsExplorer({
     if (matchedOrgans.length > 0 && !matchedSet.has(selectedId)) setSelectedId(matchedOrgans[0])
   }, [matchedOrgans, matchedSet, selectedId])
 
+  // A search or filter takes over the focus, so the tour steps aside for good.
+  useEffect(() => {
+    if (isFiltered) setTourEnabled(false)
+  }, [isFiltered])
+
+  // The tour only runs while the illustration is actually on screen.
+  useEffect(() => {
+    const node = diagramCardRef.current
+    if (!node) return
+    const observer = new IntersectionObserver(
+      (entries) => setDiagramInView(entries[0]?.isIntersecting ?? false),
+      { threshold: 0.3 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
+
+  // Moving the tour always moves the focus with it, so the detail panel follows along.
+  useEffect(() => {
+    if (!tourActive) return
+    const nextId = ORGAN_TOUR_ORDER[tourIndex] ?? organOrder[0]
+    if (nextId) setSelectedId((current) => (current === nextId ? current : nextId))
+  }, [tourActive, tourIndex, organOrder])
+
+  useEffect(() => {
+    if (!tourActive) return
+    const timer = window.setTimeout(() => {
+      setTourIndex((index) => (index + 1) % ORGAN_TOUR_ORDER.length)
+    }, TOUR_STEP_MS)
+    return () => window.clearTimeout(timer)
+  }, [tourActive, tourIndex])
+
+  // Any deliberate interaction hands control back to the visitor.
+  const engage = (event?: SyntheticEvent) => {
+    const target = event?.target
+    if (target instanceof Element && target.closest("[data-tour-toggle]")) return
+    if (tourEnabled) setTourEnabled(false)
+    setCueDismissed(true)
+  }
+
+  const toggleTour = () => {
+    if (tourEnabled) {
+      setTourEnabled(false)
+      return
+    }
+    const currentIndex = Math.max(0, ORGAN_TOUR_ORDER.indexOf(selectedId))
+    setTourIndex((currentIndex + 1) % ORGAN_TOUR_ORDER.length)
+    setTourEnabled(true)
+  }
+
   const organ = organs[selectedId] ?? organs[organOrder[0] ?? "liver"]
   const stepList = matchedOrgans.length > 0 ? matchedOrgans : organOrder
   const stepIndex = Math.max(0, stepList.indexOf(selectedId))
   const controlsId = isCompact ? (sheetOpen ? SHEET_ID : undefined) : DETAIL_ID
 
   const select = (id: OrganId) => {
+    setTourEnabled(false)
+    setCueDismissed(true)
     setSelectedId(id)
     setHoveredId(null)
     // Choosing an organ that the current filter hides means the visitor wants to see it.
@@ -258,15 +328,27 @@ export function TreatmentsExplorer({
     if (isCompact) setSheetOpen(true)
   }
 
+  const hover = (id: OrganId | null) => {
+    if (id !== null) {
+      setTourEnabled(false)
+      setCueDismissed(true)
+    }
+    setHoveredId(id)
+  }
+
   const step = (direction: -1 | 1) => {
+    setTourEnabled(false)
     const next = stepList[(stepIndex + direction + stepList.length) % stepList.length]
     setSelectedId(next)
   }
 
   return (
-    <div>
+    <div onClickCapture={engage} onKeyDownCapture={engage} onFocusCapture={engage}>
       <div className="mt-6 grid items-start gap-8 lg:grid-cols-2 lg:items-stretch lg:gap-x-10 lg:gap-y-4">
-        <div className="card-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1">
+        <div
+          ref={diagramCardRef}
+          className="card-surface p-3 sm:p-4 md:p-5 lg:sticky lg:top-24 lg:col-start-1 lg:row-start-1"
+        >
           <p className="text-pretty px-1 text-sm text-muted-foreground">{labels.diagramHint}</p>
 
           <div className="mt-2">
@@ -279,21 +361,42 @@ export function TreatmentsExplorer({
               hoveredId={hoveredId}
               matchedIds={matchedSet}
               isFiltered={isFiltered}
+              compact={isCompact}
+              tourActive={tourActive}
+              showTapCue={!cueDismissed && !isFiltered}
+              reducedMotion={reducedMotion}
               labels={labels}
               controlsId={controlsId}
               onSelect={select}
-              onHover={setHoveredId}
+              onHover={hover}
             />
           </div>
 
-          <p className="mt-3 flex items-center gap-1.5 border-t border-border/70 px-1 pt-3 text-xs text-muted-foreground">
-            <Star aria-hidden="true" className="size-3 text-accent" fill="currentColor" />
-            {labels.cancerLegend}
-          </p>
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-t border-border/70 px-1 pt-3">
+            <p className="flex items-center gap-1.5 text-xs text-muted-foreground">
+              <Star aria-hidden="true" className="size-3 text-accent" fill="currentColor" />
+              {labels.cancerLegend}
+            </p>
+            {reducedMotion ? null : (
+              <button
+                type="button"
+                data-tour-toggle=""
+                onClick={toggleTour}
+                className="ml-auto inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border border-border bg-surface px-3 text-xs font-semibold text-foreground transition-colors hover:border-primary hover:text-primary focus-visible:border-primary md:min-h-9"
+              >
+                {tourEnabled ? (
+                  <Pause aria-hidden="true" className="size-3.5" fill="currentColor" />
+                ) : (
+                  <Play aria-hidden="true" className="size-3.5" fill="currentColor" />
+                )}
+                {tourEnabled ? labels.tourPause : labels.tourPlay}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="contents lg:col-start-2 lg:row-start-1 lg:flex lg:flex-col lg:gap-4">
-          <div className="order-first flex flex-col gap-4 lg:order-none">
+          <div className="flex flex-col gap-4">
             <div className="relative w-full">
               <Search
                 aria-hidden="true"
@@ -312,7 +415,7 @@ export function TreatmentsExplorer({
             <div
               role="group"
               aria-label={labels.filterLabel}
-              className="flex flex-wrap items-center gap-2"
+              className="flex flex-nowrap items-center gap-2"
             >
               <FilterPill pressed={!cancerOnly} onClick={() => setCancerOnly(false)}>
                 {labels.filterAll}
@@ -343,7 +446,7 @@ export function TreatmentsExplorer({
             ) : (
               <div
                 id={DETAIL_ID}
-                aria-live="polite"
+                aria-live={tourActive ? "off" : "polite"}
                 className="card-surface hidden p-5 md:p-6 lg:flex lg:flex-1 lg:flex-col"
               >
                 <OrganDetail
@@ -370,7 +473,7 @@ export function TreatmentsExplorer({
           <div className="mx-auto max-w-2xl text-center">
             <h3
               id={`${OTHER_ID}-heading`}
-              className="text-balance text-2xl font-bold tracking-[-0.03em] text-foreground"
+              className="text-balance text-2xl font-bold tracking-[-0.018em] text-foreground"
             >
               {labels.otherHeading}
             </h3>
@@ -453,7 +556,7 @@ function FilterPill({
       aria-pressed={pressed}
       onClick={onClick}
       className={cn(
-        "inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 text-sm font-semibold transition-colors",
+        "inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm font-semibold whitespace-nowrap transition-colors sm:px-4",
         pressed
           ? "border-primary bg-primary text-primary-foreground"
           : "border-border bg-background text-foreground hover:border-primary hover:text-primary",
