@@ -19,18 +19,13 @@ export function AboutSection({ t }: { t: Dictionary }) {
         </h2>
 
         <div className="mt-10 grid gap-12 md:mt-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
-          <div className="flex flex-col">
-            <div
-              id={moreId}
-              className="flex max-w-2xl flex-1 flex-col gap-4 lg:justify-between"
-            >
-              <p className="text-pretty text-lg text-foreground">{lead}</p>
+          {/* Stretches to the height of the education list beside it on desktop. */}
+          <div className="flex flex-col justify-center gap-4 rounded-lg border border-border bg-card p-6 text-card-foreground shadow-2xs md:p-8">
+            <p className="text-pretty text-lg text-foreground">{lead}</p>
 
+            <div id={moreId} className={`${expanded ? "flex" : "hidden md:flex"} flex-col gap-4`}>
               {rest.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className={`text-pretty text-lg text-foreground ${expanded ? "" : "hidden md:block"}`}
-                >
+                <p key={index} className="text-pretty text-lg text-foreground">
                   {paragraph}
                 </p>
               ))}
@@ -42,7 +37,7 @@ export function AboutSection({ t }: { t: Dictionary }) {
                 aria-expanded={expanded}
                 aria-controls={moreId}
                 onClick={() => setExpanded((open) => !open)}
-                className="mt-2 inline-flex min-h-11 items-center gap-1.5 text-base font-semibold text-primary underline-offset-4 hover:underline md:hidden"
+                className="mt-1 inline-flex min-h-11 items-center gap-1.5 self-start text-base font-semibold text-primary underline-offset-4 hover:underline md:hidden"
               >
                 {expanded ? t.about.readLess : t.about.readMore}
                 <ChevronDown
